@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verb can: Вопросы - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Century Gothic', sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); position: relative; }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+    .points-counter { position: fixed; top: 80px; left: 20px; background: white; padding: 8px 15px; border-radius: 15px; font-weight: bold; color: #FFB74D; z-index: 100; }
+    .main-content { position: relative; z-index: 5; padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .lesson-card { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; }
+    .screen-title { text-align: center; color: #FFE66D; font-size: 1.8rem; margin-bottom: 15px; }
+    .rule-box { background: #FFFDE7; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .example-item { margin: 8px 0; font-size: 1.1rem; }
+    .next-btn { display: block; margin: 15px auto 0; padding: 12px 30px; font-size: 1.1rem; background: linear-gradient(135deg, #FFE66D, #FFD54F); color: #5D4037; border: none; border-radius: 25px; cursor: pointer; }
+    .task-box { background: #FFFDE7; border-radius: 15px; padding: 15px; margin: 15px 0; }
+    .task-item { margin: 10px 0; font-size: 1rem; }
+    .task-item select, .task-item input { padding: 5px 10px; font-size: 1rem; border: 2px solid #FBC02D; border-radius: 8px; }
+    .feedback { text-align: center; padding: 10px; margin: 10px 0; border-radius: 10px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.correct { background: #FFFDE7; color: #FBC02D; }
+    .feedback.wrong { background: #FFEBEE; color: #F44336; }
+    .completion-card { text-align: center; padding: 30px; }
+    .completion-sticker { font-size: 60px; }
+    .help-box { background: #E3F2FD; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; line-height: 1.8; }
+    .feedback .try-again { background: #FF9800; color: white; border: none; padding: 8px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; font-weight: bold; display: block; margin-left: auto; margin-right: auto; }
+    .yes-no-item { margin: 12px 0; font-size: 1rem; background: #FFFDE7; padding: 10px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="window.location.href='grammar.html'">←</button>
+  </div>
+  <div class="points-counter">⭐ <span id="pts">0</span></div>
+
+  <div class="main-content">
+    <div class="lesson-card" id="s1">
+      <h2 class="screen-title">💪 Verb can: Вопросы</h2>
+      <p style="text-align:center;">Общие вопросы с глаголом "can"!</p>
+      <button class="next-btn" onclick="show(2)">📖 Правила</button>
+      <button class="next-btn" onclick="show(3)" style="background:#4CAF50;">✏️ Задания</button>
+    </div>
+
+    <div class="lesson-card" id="s2" style="display:none;">
+      <h2 class="screen-title">📖 Вопросы с глаголом can</h2>
+      <div class="rule-box">
+        <p>Чтобы задать общий вопрос с <b>can</b>, нужно поставить <b>can</b> перед подлежащим.</p>
+        <p style="margin-top:15px;"><b>Формула:</b> Can + подлежащее + глагол?</p>
+      </div>
+      <div class="rule-box">
+        <div class="example-item">❓ <b>Can</b> I swim? — Я умею плавать? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Can</b> he play football? — Он умеет играть в футбол? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Can</b> she dance? — Она умеет танцевать? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Can</b> it run? — Оно может бежать? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Can</b> we help you? — Мы можем тебе помочь? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Can</b> they come? — Они могут прийти? (Да/Нет)</div>
+      </div>
+      <button class="next-btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <div class="lesson-card" id="s3" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 1</h2>
+      <div class="help-box">
+        <i>Пример: I can swim. → Can I swim?</i>
+      </div>
+      <div class="task-box">
+        <div class="task-item">I can swim. → <input type="text" id="t1"> I swim?</div>
+        <div class="task-item">He can play football. → <input type="text" id="t2"> he play football?</div>
+        <div class="task-item">She can dance. → <input type="text" id="t3"> she dance?</div>
+        <div class="task-item">We can help you. → <input type="text" id="t4"> we help you?</div>
+        <div class="task-item">They can come. → <input type="text" id="t5"> they come?</div>
+      </div>
+      <button class="next-btn" onclick="check()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb"></div>
+      <button class="next-btn" id="btn" style="display:none;" onclick="show(4)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s4" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 2</h2>
+      <div class="help-box">
+        <i>Пример: I can swim. → Can I swim?</i>
+      </div>
+      <div class="task-box">
+        <div class="task-item">I can swim. → Can <input type="text" id="t6"> swim?</div>
+        <div class="task-item">He can play football. → Can <input type="text" id="t7"> play football?</div>
+        <div class="task-item">She can dance. → Can <input type="text" id="t8"> dance?</div>
+        <div class="task-item">We can help you. → Can <input type="text" id="t9"> help you?</div>
+      </div>
+      <button class="next-btn" onclick="check2()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb2"></div>
+      <button class="next-btn" id="btn2" style="display:none;" onclick="show(5)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s5" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 3</h2>
+      <div class="help-box">
+        <i>Ответь Yes или No.</i>
+      </div>
+      <div class="task-box">
+        <div class="yes-no-item">I can swim. <b>Can</b> I swim? → <select id="t10"><option value="?">?</option><option value="Yes, I can">Yes, I can</option><option value="No, I cannot">No, I cannot</option></select></div>
+        <div class="yes-no-item">He can't play football. <b>Can</b> he play? → <select id="t11"><option value="?">?</option><option value="Yes, he can">Yes, he can</option><option value="No, he cannot">No, he cannot</option></select></div>
+        <div class="yes-no-item">She can dance. <b>Can</b> she dance? → <select id="t12"><option value="?">?</option><option value="Yes, she can">Yes, she can</option><option value="No, she cannot">No, she cannot</option></select></div>
+        <div class="yes-no-item">They can't come. <b>Can</b> they come? → <select id="t13"><option value="?">?</option><option value="Yes, they can">Yes, they can</option><option value="No, they cannot">No, they cannot</option></select></div>
+      </div>
+      <button class="next-btn" onclick="check3()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb3"></div>
+      <button class="next-btn" id="btn3" style="display:none;" onclick="show(6)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s6" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Вопросы CAN"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPts">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">0</span></p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="window.location.href='lesson5_4.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">Следующая тема →</button>
+        </div>
+        <button class="next-btn" onclick="window.location.href='grammar.html'" style="background:#87CEEB;color:white;padding:12px 30px;border-radius:20px;">К ТЕМАМ</button>
+        <button class="next-btn" onclick="reset()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;margin-top:10px;">Повторить 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pts = 0;
+    function show(n) { document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none'); document.getElementById('s'+n).style.display = 'block'; }
+    function check() {
+      const a = ['Can I','Can he','Can she','Can we','Can they']; let ok = 0;
+      for(let i=1; i<=5; i++) { let s = document.getElementById('t'+i); let v=s.value.trim(); if(v===a[i-1]){ok++; s.style.background='#FFF9C4';} else if(v!=='') s.style.background='#FFCDD2'; }
+      if(ok>=4){pts+=20; document.getElementById('pts').innerText=pts; document.getElementById('fb').className='feedback show correct'; document.getElementById('fb').innerHTML='✅ Правильно: '+ok+'/5! +20 баллов'; document.getElementById('btn').style.display='block';}
+      else{document.getElementById('fb').className='feedback show wrong'; document.getElementById('fb').innerHTML='❌ Правильно: '+ok+'/5. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function check2() {
+      const a = ['I','he','she','we']; let ok=0;
+      for(let i=6; i<=9; i++){let s=document.getElementById('t'+i); let v=s.value.trim(); if(v===a[i-6]){ok++;s.style.background='#FFF9C4';}else if(v!=='')s.style.background='#FFCDD2';}
+      if(ok>=3){pts+=20;document.getElementById('pts').innerText=pts;document.getElementById('fb2').className='feedback show correct';document.getElementById('fb2').innerHTML='✅ Правильно: '+ok+'/4! +20 баллов';document.getElementById('btn2').style.display='block';}
+      else{document.getElementById('fb2').className='feedback show wrong';document.getElementById('fb2').innerHTML='❌ Правильно: '+ok+'/4. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function check3() {
+      const a = ['Yes, I can','No, he cannot','Yes, she can','No, they cannot']; let ok=0;
+      for(let i=10; i<=13; i++){let s=document.getElementById('t'+i); if(s.value===a[i-10]){ok++;s.style.background='#FFF9C4';}else if(s.value!='?')s.style.background='#FFCDD2';}
+      if(ok>=3){pts+=20;document.getElementById('pts').innerText=pts;document.getElementById('fb3').className='feedback show correct';document.getElementById('fb3').innerHTML='✅ Правильно: '+ok+'/4! +20 баллов';document.getElementById('finalPts').innerHTML='Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">'+pts+'</span>';document.getElementById('btn3').style.display='block';}
+      else{document.getElementById('fb3').className='feedback show wrong';document.getElementById('fb3').innerHTML='❌ Правильно: '+ok+'/4. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function reset(){show(1);document.querySelectorAll('select,input').forEach(e=>{e.value=e.tagName==='SELECT'?'?':'';e.style.background='';});['fb','fb2','fb3'].forEach(id=>document.getElementById(id).className='feedback');['btn','btn2','btn3'].forEach(id=>document.getElementById(id).style.display='none');pts=0;document.getElementById('pts').innerText='0';}
+    show(1);
+  </script>
+</body>
+</html>

@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Plural of Nouns - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Century Gothic', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      top: 25px;
+      right: 120px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #FFF59D 0%, #FFEE58 50%, #FDD835 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 80px #FFEE58, 0 0 120px rgba(255,235,59,0.5);
+    }
+
+    .cloud {
+      position: absolute;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+      border-radius: 100px;
+      opacity: 0.95;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+      border-radius: 50%;
+    }
+
+    .cloud-1 { width: 140px; height: 50px; top: 12%; left: -200px; animation: float 35s linear infinite; }
+    .cloud-1::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+    .cloud-1::after { width: 50px; height: 50px; top: -22px; left: 70px; }
+
+    .cloud-2 { width: 120px; height: 45px; top: 5%; left: -200px; animation: float 40s linear infinite; animation-delay: 8s; }
+
+    @keyframes float {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(calc(100vw + 200px)); }
+    }
+
+    .hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+    }
+
+    .hill {
+      position: absolute;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .hill-1 { width: 60%; height: 180px; background: linear-gradient(180deg, #7CB342 0%, #558B2F 100%); left: -10%; bottom: 0; }
+    .hill-2 { width: 55%; height: 150px; background: linear-gradient(180deg, #8BC34A 0%, #689F38 100%); right: -15%; bottom: 0; }
+    .hill-3 { width: 40%; height: 120px; background: linear-gradient(180deg, #9CCC65 0%, #7CB342 100%); left: 30%; bottom: 0; }
+    .hill-4 { width: 35%; height: 100px; background: linear-gradient(180deg, #AED581 0%, #8BC34A 100%); left: 5%; bottom: 0; }
+
+    .grass {
+      position: absolute;
+      bottom: 90px;
+      width: 100%;
+    }
+
+    .grass-blade {
+      position: absolute;
+      bottom: 0;
+      width: 3px;
+      height: 25px;
+      background: linear-gradient(180deg, #7CB342 0%, #558B2F 100%);
+      border-radius: 50% 50% 0 0;
+      transform-origin: bottom;
+      animation: grass-wave 3s ease-in-out infinite;
+    }
+
+    @keyframes grass-wave {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 95px;
+      background: linear-gradient(180deg, #7CB342 0%, #558B2F 50%, #33691E 100%);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 3;
+      animation: flower-sway 2s ease-in-out infinite;
+    }
+
+    @keyframes flower-sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      background: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+
+
+    @keyframes rainbow {
+      to { background-position: 200% center; }
+    }
+
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+
+    .points-counter {
+      position: fixed;
+      top: 90px;
+      left: 20px;
+      background: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #FFB74D;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 5;
+      padding: 100px 20px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .lesson-card {
+      background: white;
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+      position: relative;
+    }
+
+    .screen-title {
+      text-align: center;
+      color: #FFB74D;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .rule-box {
+      background: #FFF8E1;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .example-box {
+      background: #FFF8E1;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .example-box h3 {
+      color: #E65100;
+      margin-top: 0;
+    }
+
+    .example-item {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      gap: 15px;
+      font-size: 1.2rem;
+    }
+
+    .example-emoji {
+      font-size: 40px;
+    }
+
+    .next-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #FFB74D, #FF9800);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .task-box {
+      background: #FFF8E1;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .task-item {
+      margin: 15px 0;
+      font-size: 1.2rem;
+    }
+
+    .task-item input {
+      padding: 8px 15px;
+      font-size: 1.1rem;
+      border: 2px solid #FFB74D;
+      border-radius: 10px;
+      width: 100px;
+      text-align: center;
+    }
+
+    .task-item input.correct {
+      background: #C8E6C9;
+      border-color: #4CAF50;
+    }
+
+    .task-item input.wrong {
+      background: #FFCDD2;
+      border-color: #F44336;
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 15px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: #E8F5E9;
+      color: #4CAF50;
+      font-size: 1.2rem;
+    }
+
+    .feedback.wrong {
+      background: #FFEBEE;
+      color: #F44336;
+      font-size: 1.2rem;
+    }
+
+    .feedback .try-again {
+      background: #FF9800;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .help-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .help-box {
+      background: #E3F2FD;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .help-box button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .completion-card {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .completion-sticker {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .help-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #FF9800;
+      color: white;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .help-btn:hover {
+      background: #F57C00;
+    }
+
+    .help-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+      z-index: 200;
+      max-width: 400px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .help-popup.show {
+      display: block;
+    }
+
+    .help-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 150;
+    }
+
+    .help-overlay.show {
+      display: block;
+    }
+
+    .help-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .screen-title {
+        font-size: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- Background -->
+  <div class="bg-layer">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="hills">
+      <div class="hill hill-1"></div>
+      <div class="hill hill-4"></div>
+      <div class="hill hill-3"></div>
+      <div class="hill hill-2"></div>
+    </div>
+    <div class="ground"></div>
+    <div class="grass">
+      <div class="grass-blade" style="left: 2%;"></div>
+      <div class="grass-blade" style="left: 5%; animation-delay: 0.1s;"></div>
+      <div class="grass-blade" style="left: 8%; animation-delay: 0.2s;"></div>
+      <div class="grass-blade" style="left: 11%; animation-delay: 0.3s;"></div>
+      <div class="grass-blade" style="left: 14%; animation-delay: 0.4s;"></div>
+      <div class="grass-blade" style="left: 17%; animation-delay: 0.5s;"></div>
+      <div class="grass-blade" style="left: 20%; animation-delay: 0.6s;"></div>
+      <div class="grass-blade" style="left: 23%; animation-delay: 0.7s;"></div>
+      <div class="grass-blade" style="left: 26%; animation-delay: 0.8s;"></div>
+      <div class="grass-blade" style="left: 29%; animation-delay: 0.9s;"></div>
+      <div class="grass-blade" style="left: 32%; animation-delay: 1s;"></div>
+      <div class="grass-blade" style="left: 35%; animation-delay: 1.1s;"></div>
+      <div class="grass-blade" style="left: 38%; animation-delay: 1.2s;"></div>
+      <div class="grass-blade" style="left: 41%; animation-delay: 1.3s;"></div>
+      <div class="grass-blade" style="left: 44%; animation-delay: 1.4s;"></div>
+      <div class="grass-blade" style="left: 47%; animation-delay: 1.5s;"></div>
+      <div class="grass-blade" style="left: 50%; animation-delay: 1.6s;"></div>
+      <div class="grass-blade" style="left: 53%; animation-delay: 1.7s;"></div>
+      <div class="grass-blade" style="left: 56%; animation-delay: 1.8s;"></div>
+      <div class="grass-blade" style="left: 59%; animation-delay: 1.9s;"></div>
+      <div class="grass-blade" style="left: 62%; animation-delay: 2s;"></div>
+      <div class="grass-blade" style="left: 65%; animation-delay: 2.1s;"></div>
+      <div class="grass-blade" style="left: 68%; animation-delay: 2.2s;"></div>
+      <div class="grass-blade" style="left: 71%; animation-delay: 2.3s;"></div>
+      <div class="grass-blade" style="left: 74%; animation-delay: 2.4s;"></div>
+      <div class="grass-blade" style="left: 77%; animation-delay: 2.5s;"></div>
+      <div class="grass-blade" style="left: 80%; animation-delay: 2.6s;"></div>
+      <div class="grass-blade" style="left: 83%; animation-delay: 2.7s;"></div>
+      <div class="grass-blade" style="left: 86%; animation-delay: 2.8s;"></div>
+      <div class="grass-blade" style="left: 89%; animation-delay: 2.9s;"></div>
+      <div class="grass-blade" style="left: 92%; animation-delay: 3s;"></div>
+      <div class="grass-blade" style="left: 95%; animation-delay: 3.1s;"></div>
+      <div class="grass-blade" style="left: 98%; animation-delay: 3.2s;"></div>
+    </div>
+    <div class="flower" style="left: 3%; bottom: 25px;">🌸</div>
+    <div class="flower" style="left: 10%; bottom: 30px;">🌸</div>
+    <div class="flower" style="left: 20%; bottom: 28px;">🌸</div>
+    <div class="flower" style="left: 30%; bottom: 32px;">🌸</div>
+    <div class="flower" style="left: 40%; bottom: 26px;">🌸</div>
+    <div class="flower" style="left: 50%; bottom: 30px;">🌸</div>
+    <div class="flower" style="left: 60%; bottom: 28px;">🌸</div>
+    <div class="flower" style="left: 70%; bottom: 32px;">🌸</div>
+    <div class="flower" style="left: 80%; bottom: 26px;">🌸</div>
+    <div class="flower" style="left: 90%; bottom: 30px;">🌸</div>
+  </div>
+
+  
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="goBack()">←</button>
+  </div>
+
+  <!-- Points counter -->
+  <div class="points-counter">⭐ <span id="pointsDisplay">0</span></div>
+
+  <!-- Help overlay -->
+  <div class="help-overlay" id="helpOverlay" onclick="hideHelp()"></div>
+  
+  <!-- Help popup -->
+  <div class="help-popup" id="helpPopup">
+    <span class="help-close" onclick="hideHelp()">×</span>
+    <h3 style="color:#FFB74D;margin-top:0;">📚 Множественное число</h3>
+    <div style="background:#FFF8E1;padding:15px;border-radius:10px;margin:10px 0;">
+      <b>Правила:</b><br><br>
+      <b>+s</b> — cat → cats, dog → dogs, book → books<br><br>
+      <b>+es</b> (после ch, sh, s, x, z, o) — box → boxes, bus → buses, dress → dresses<br><br>
+      <b>Особые:</b><br>
+      man → men<br>
+      woman → women<br>
+      foot → feet<br>
+      tooth → teeth<br>
+      mouse → mice<br>
+      child → children
+    </div>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <!-- Screen 1: Intro -->
+    <div class="lesson-card" id="screen1">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">📚 Plural of Nouns</h2>
+      <p style="font-size:1.2rem;margin:15px 0;text-align:center;">Множественное число существительных!</p>
+      <button class="next-btn" onclick="show(2)" style="margin-bottom:15px;background:#FFB74D;">📖 Изучать правило</button>
+      <button class="next-btn" onclick="show(3)" style="background:#4CAF50;">✏️ Начать задания</button>
+    </div>
+
+    <!-- Screen 2: Rules - Regular -->
+    <div class="lesson-card" id="screen2" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">📖 Множественное число</h2>
+      
+      <div class="rule-box">
+        <h3 style="color:#E65100;">Правило 1: +s</h3>
+        <p style="font-size:1rem;">Большинство слов просто добавляют <b>-s</b>:</p>
+        <div class="example-item">
+          <span class="example-emoji">🐱</span>
+          <span>cat → <b>cats</b> (кошка — кошки)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🐕</span>
+          <span>dog → <b>dogs</b> (собака — собаки)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">📖</span>
+          <span>book → <b>books</b> (книга — книги)</span>
+        </div>
+      </div>
+
+      <div class="rule-box">
+        <h3 style="color:#E65100;">Правило 2: +es</h3>
+        <p style="font-size:1rem;">Если слово кончается на <b>ch, sh, s, x, z, o</b> — добавляем <b>-es</b>:</p>
+        <div class="example-item">
+          <span class="example-emoji">📦</span>
+          <span>box → <b>boxes</b> (коробка — коробки)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🚌</span>
+          <span>bus → <b>buses</b> (автобус — автобусы)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">👗</span>
+          <span>dress → <b>dresses</b> (платье — платья)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">⌚</span>
+          <span>watch → <b>watches</b> (часы — часы)</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <!-- Screen 3: Exercises - Regular -->
+    <div class="lesson-card" id="screen3" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Задания: +s и +es</h2>
+      <p style="text-align:center;margin:10px 0;">Напиши форму множественного числа!</p>
+      
+      <div class="task-box">
+        <div class="task-item">🐱 cat → <input type="text" id="task1_1" placeholder="?"></div>
+        <div class="task-item">🐕 dog → <input type="text" id="task1_2" placeholder="?"></div>
+        <div class="task-item">📦 box → <input type="text" id="task1_3" placeholder="?"></div>
+        <div class="task-item">🚌 bus → <input type="text" id="task1_4" placeholder="?"></div>
+        <div class="task-item">🏠 house → <input type="text" id="task1_5" placeholder="?"></div>
+        <div class="task-item">📖 book → <input type="text" id="task1_6" placeholder="?"></div>
+        <div class="task-item">👗 dress → <input type="text" id="task1_7" placeholder="?"></div>
+        <div class="task-item">⌚ watch → <input type="text" id="task1_8" placeholder="?"></div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask1()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask1"></div>
+      <button class="next-btn" id="btnTask1" style="display:none;">ДАЛЕЕ →</button>
+    </div>
+
+    <!-- Screen 3b: More Exercises - Regular -->
+    <div class="lesson-card" id="screen3b" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Ещё задания: +s и +es</h2>
+      <p style="text-align:center;margin:10px 0;">Выбери правильный ответ!</p>
+      
+      <div class="task-box">
+        <div class="task-item">🚗 Car → ... 
+          <select id="task1b_1" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="cars">cars</option>
+            <option value="cares">cares</option>
+            <option value="car">car</option>
+          </select>
+        </div>
+        <div class="task-item">🌳 Tree → ... 
+          <select id="task1b_2" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="trees">trees</option>
+            <option value="tre">tre</option>
+            <option value="tree">tree</option>
+          </select>
+        </div>
+        <div class="task-item">👦 Boy → ... 
+          <select id="task1b_3" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="boys">boys</option>
+            <option value="boies">boies</option>
+            <option value="boy">boy</option>
+          </select>
+        </div>
+        <div class="task-item">👧 Girl → ... 
+          <select id="task1b_4" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="girls">girls</option>
+            <option value="gerls">gerls</option>
+            <option value="girl">girl</option>
+          </select>
+        </div>
+        <div class="task-item">🌸 Flower → ... 
+          <select id="task1b_5" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="flowers">flowers</option>
+            <option value="flowes">flowes</option>
+            <option value="flower">flower</option>
+          </select>
+        </div>
+        <div class="task-item">⭐ Star → ... 
+          <select id="task1b_6" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="stars">stars</option>
+            <option value="star">star</option>
+            <option value="star s">star s</option>
+          </select>
+        </div>
+        <div class="task-item">☁️ Cloud → ... 
+          <select id="task1b_7" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="clouds">clouds</option>
+            <option value="cloud">cloud</option>
+            <option value="cloud s">cloud s</option>
+          </select>
+        </div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask1b()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask1b"></div>
+      <button class="next-btn" id="btnTask1b" onclick="show(4)" style="display:none;">ДАЛЕЕ →</button>
+    </div>
+
+    <!-- Screen 4: Rules - Exceptions -->
+    <div class="lesson-card" id="screen4" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✨ Смешные исключения!</h2>
+      <p style="text-align:center;margin:10px 0;">Некоторые слова меняются по-особому:</p>
+      
+      <div class="rule-box">
+        <div class="example-item">
+          <span class="example-emoji">👨</span>
+          <span>man → <b>men</b> (мужчина — мужчины)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">👩</span>
+          <span>woman → <b>women</b> (женщина — женщины)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🦶</span>
+          <span>foot → <b>feet</b> (нога — ноги)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🦷</span>
+          <span>tooth → <b>teeth</b> (зуб — зубы)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🐭</span>
+          <span>mouse → <b>mice</b> (мышь — мыши)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">👶</span>
+          <span>child → <b>children</b> (ребёнок — дети)</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="show(5)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <!-- Screen 5: Exercises - Exceptions -->
+    <div class="lesson-card" id="screen5" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Задания: Особые случаи</h2>
+      <p style="text-align:center;margin:10px 0;">Выбери правильную форму!</p>
+      
+      <div class="task-box">
+        <div class="task-item">👨 Man → ? 
+          <select id="task2_1" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="men">men</option>
+            <option value="mans">mans</option>
+            <option value="man">man</option>
+          </select>
+        </div>
+        <div class="task-item">👩 Woman → ? 
+          <select id="task2_2" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="women">women</option>
+            <option value="womans">womans</option>
+            <option value="woman">woman</option>
+          </select>
+        </div>
+        <div class="task-item">👶 Child → ? 
+          <select id="task2_3" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="children">children</option>
+            <option value="childs">childs</option>
+            <option value="child">child</option>
+          </select>
+        </div>
+        <div class="task-item">🦶 Foot → ? 
+          <select id="task2_4" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="feet">feet</option>
+            <option value="foots">foots</option>
+            <option value="foot">foot</option>
+          </select>
+        </div>
+        <div class="task-item">🦷 Tooth → ? 
+          <select id="task2_5" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="teeth">teeth</option>
+            <option value="tooths">tooths</option>
+            <option value="tooth">tooth</option>
+          </select>
+        </div>
+        <div class="task-item">🐭 Mouse → ? 
+          <select id="task2_6" style="padding:8px;font-size:1rem;">
+            <option value="?">?</option>
+            <option value="mice">mice</option>
+            <option value="mouses">mouses</option>
+            <option value="mouse">mouse</option>
+          </select>
+        </div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask2()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask2"></div>
+      <button class="next-btn" id="btnTask2" onclick="show(6)" style="display:none;">ЗАВЕРШИТЬ</button>
+    </div>
+
+    <!-- Screen 6: Completion -->
+    <div class="lesson-card" id="screen6" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Множественное число"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPoints">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">0</span></p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="localStorage.setItem('topic3_completed','true');window.location.href='grammar.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">К ТЕМАМ</button>
+        </div>
+        <button class="next-btn" onclick="resetAndRestart()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;">Повторить тему 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let points = 0;
+    let sectionsDone = 0;
+    
+    // Load progress
+    window.onload = function() {
+      try {
+        const saved = localStorage.getItem('grammarland_progress3');
+        if(saved) {
+          const p = JSON.parse(saved);
+          points = p.points || 0;
+          sectionsDone = p.sections || 0;
+          if(points > 0) document.getElementById('pointsDisplay').innerText = points;
+        }
+      } catch(e) {}
+      if(sectionsDone >= 3) {
+        show(6);
+      } else if(sectionsDone >= 2) {
+        show(5);
+      } else if(sectionsDone >= 1) {
+        show('3b');
+      } else {
+        show(1);
+      }
+    };
+    
+    function saveProgress() {
+      localStorage.setItem('grammarland_progress3', JSON.stringify({
+        points: points,
+        sections: sectionsDone
+      }));
+    }
+    
+    // Save progress when leaving or closing
+    window.addEventListener('beforeunload', function() {
+      saveProgress();
+    });
+    
+    function goBack() {
+      saveProgress();
+      window.location.href = 'grammar.html';
+    }
+    
+    function resetAndRestart() {
+      localStorage.removeItem('grammarland_progress3');
+      points = 0;
+      sectionsDone = 0;
+      document.getElementById('pointsDisplay').innerText = '0';
+      show(1);
+      document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none');
+      document.getElementById('screen1').style.display = 'block';
+    }
+    
+    // Mark topic as completed
+    localStorage.setItem('topic3_completed', 'true');
+    
+    function show(n) {
+      document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none');
+      document.getElementById('screen'+n).style.display = 'block';
+    }
+
+    function checkTask1() {
+      const answers = {
+        'task1_1': 'cats',
+        'task1_2': 'dogs',
+        'task1_3': 'boxes',
+        'task1_4': 'buses',
+        'task1_5': 'houses',
+        'task1_6': 'books',
+        'task1_7': 'dresses',
+        'task1_8': 'watches'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const input = document.getElementById(id);
+        if(!input) continue;
+        const val = input.value.trim().toLowerCase();
+        if(val === answers[id]) {
+          correct++;
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+        } else if(val !== '') {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      }
+      
+      if(correct >= 6) {
+        points = points + 20;
+        setTimeout(function() {
+          var display = document.getElementById('pointsDisplay');
+          if(display) {
+            display.innerText = points;
+          }
+        }, 50);
+        sectionsDone = 1;
+        saveProgress();
+        document.getElementById('fbTask1').className = 'feedback show correct';
+        document.getElementById('fbTask1').innerHTML = '✅ Правильно: ' + correct + '/8! +20 баллов';
+        document.getElementById('btnTask1').style.display = 'block';
+        document.getElementById('btnTask1').onclick = function() { sectionsDone = 2; saveProgress(); show('3b'); };
+      } else {
+        document.getElementById('fbTask1').className = 'feedback show wrong';
+        document.getElementById('fbTask1').innerHTML = '❌ Правильно: ' + correct + '/8. Попробуй ещё!';
+        document.getElementById('btnTask1').style.display = 'block';
+      }
+    }
+
+    function checkTask1b() {
+      const answers = {
+        'task1b_1': 'cars',
+        'task1b_2': 'trees',
+        'task1b_3': 'boys',
+        'task1b_4': 'girls',
+        'task1b_5': 'flowers',
+        'task1b_6': 'stars',
+        'task1b_7': 'clouds'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const select = document.getElementById(id);
+        if(select.value === answers[id]) {
+          correct++;
+          select.style.borderColor = '#4CAF50';
+          select.style.background = '#C8E6C9';
+        } else if(select.value !== '?') {
+          select.style.borderColor = '#F44336';
+          select.style.background = '#FFCDD2';
+        }
+      }
+      
+      if(correct >= 5) {
+        document.getElementById('fbTask1b').className = 'feedback show correct';
+        document.getElementById('fbTask1b').innerHTML = '✅ Правильно: ' + correct + '/7! +20 баллов';
+points = points + 20;
+        var display = document.getElementById('pointsDisplay');
+        if(display) display.innerText = points;
+        sectionsDone = 2;
+        saveProgress();
+        // Show and configure the Continue button
+        var btn = document.getElementById('btnTask1b');
+        btn.style.display = 'block';
+        btn.innerText = 'ДАЛЕЕ →';
+        btn.onclick = function() { show(4); };
+      } else {
+        document.getElementById('fbTask1b').className = 'feedback show wrong';
+        document.getElementById('fbTask1b').innerHTML = '❌ Правильно: ' + correct + '/7. Попробуй ещё! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';
+      }
+      document.getElementById('btnTask1b').style.display = 'block';
+    }
+
+    function checkTask2() {
+      const answers = {
+        'task2_1': 'men',
+        'task2_2': 'women',
+        'task2_3': 'children',
+        'task2_4': 'feet',
+        'task2_5': 'teeth',
+        'task2_6': 'mice'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const select = document.getElementById(id);
+        if(select.value === answers[id]) {
+          correct++;
+          select.style.borderColor = '#4CAF50';
+          select.style.background = '#C8E6C9';
+        } else if(select.value !== '?') {
+          select.style.borderColor = '#F44336';
+          select.style.background = '#FFCDD2';
+        }
+      }
+      
+      if(correct >= 5) {
+        document.getElementById('fbTask2').className = 'feedback show correct';
+        document.getElementById('fbTask2').innerHTML = '✅ Правильно: ' + correct + '/6! +40 баллов';
+        points = points + 40;
+        var display = document.getElementById('pointsDisplay');
+        if(display) display.innerText = points;
+        var finalPts = document.getElementById('finalPoints');
+        if(finalPts) finalPts.innerHTML = 'Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">' + points + '</span>';
+        sectionsDone = 3;
+        saveProgress();
+        document.getElementById('btnTask2').innerText = 'ЗАВЕРШИТЬ →';
+        document.getElementById('btnTask2').style.display = 'inline-block';
+        document.getElementById('btnTask2').onclick = function() { show(6); };
+      } else {
+        document.getElementById('fbTask2').className = 'feedback show wrong';
+        document.getElementById('fbTask2').innerHTML = '❌ Правильно: ' + correct + '/6. Надо ещё постараться!';
+        document.getElementById('btnTask2').style.display = 'block';
+      }
+    }
+
+    function showHelp() {
+      document.getElementById('helpOverlay').classList.add('show');
+      document.getElementById('helpPopup').classList.add('show');
+    }
+    
+    function hideHelp() {
+      document.getElementById('helpOverlay').classList.remove('show');
+      document.getElementById('helpPopup').classList.remove('show');
+    }
+    
+    window.addEventListener('beforeunload', function() {
+      saveProgress();
+    });
+  </script>
+</body>
+</html>

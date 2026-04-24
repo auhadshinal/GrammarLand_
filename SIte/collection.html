@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>My Collection - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Century Gothic', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%);
+      position: relative;
+    }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-buttons { position: fixed; top: 10px; right: 10px; display: flex; gap: 10px; z-index: 100; align-items: center; }
+    .back-btn { background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; }
+    .collection-container { position: relative; z-index: 5; padding: 30px 20px; max-width: 600px; margin: 0 auto; }
+    .collection-title { text-align: center; font-size: 1.8rem; color: white; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+    .collection-stats { display: flex; gap: 20px; justify-content: center; margin-bottom: 30px; }
+    .collection-stat { background: white; border-radius: 15px; padding: 20px 30px; text-align: center; box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .collection-stat-value { font-size: 2rem; font-weight: bold; color: #FF69B4; margin-bottom: 5px; }
+    .stickers-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 15px; }
+    .sticker-item { background: linear-gradient(145deg, #ffffff, #f5f5f5); border-radius: 15px; padding: 20px; display: flex; align-items: center; justify-content: center; box-shadow: 0 6px 20px rgba(0,0,0,0.1); }
+    .sticker-item.locked { opacity: 0.5; }
+    .sticker-emoji { font-size: 2.5rem; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+  </div>
+  
+  <div class="top-buttons">
+    <a href="grammar.html" class="back-btn">←</a>
+  </div>
+
+  <div class="collection-container">
+    <h2 class="collection-title">📦 Моя коллекция</h2>
+    
+    <div class="collection-stats">
+      <div class="collection-stat">
+        <div class="collection-stat-value" id="statPoints">0</div>
+        <div>Всего баллов</div>
+      </div>
+      <div class="collection-stat">
+        <div class="collection-stat-value" id="statTopics">0/6</div>
+        <div>Тем пройдено</div>
+      </div>
+    </div>
+
+    <h3 style="color:white; text-align:center; margin:20px 0;">Ваши стикеры</h3>
+    <div class="stickers-grid" id="stickersGrid"></div>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const allStickers = ['📝', '👤', '💫', '📖', '❌', '❓'];
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const progress = loadProgress();
+      document.getElementById('statPoints').textContent = progress.points;
+      
+      let completed = 0;
+      Object.keys(progress.topics || {}).forEach(id => {
+        if ((progress.topics[id].completed || []).length > 0) completed++;
+      });
+      document.getElementById('statTopics').textContent = completed + '/6';
+      
+      const grid = document.getElementById('stickersGrid');
+      grid.innerHTML = allStickers.map(s => `
+        <div class="sticker-item ${progress.stickers.includes(s) ? '' : 'locked'}">
+          <div class="sticker-emoji">${progress.stickers.includes(s) ? s : '🔒'}</div>
+        </div>
+      `).join('');
+    });
+  </script>
+</body>
+</html>

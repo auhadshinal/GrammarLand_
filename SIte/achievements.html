@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Achievements - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Century Gothic', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%);
+      position: relative;
+    }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-buttons { position: fixed; top: 10px; right: 10px; display: flex; gap: 10px; z-index: 100; align-items: center; }
+    .back-btn { background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; text-decoration: none; display: flex; align-items: center; }
+    .achievements-container { position: relative; z-index: 5; padding: 30px 20px; max-width: 600px; margin: 0 auto; }
+    .achievements-title { text-align: center; font-size: 1.8rem; color: white; margin-bottom: 25px; text-shadow: 2px 2px 4px rgba(0,0,0,0.2); }
+    .achievement-card { background: linear-gradient(145deg, #ffffff, #f5f5f5); border-radius: 18px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); display: flex; flex-direction: column; align-items: center; text-align: center; margin: 15px 0; }
+    .achievement-card.locked { opacity: 0.6; background: linear-gradient(145deg, #e0e0e0, #f5f5f5); }
+    .achievement-icon { font-size: 3rem; margin-bottom: 10px; }
+    .achievement-name { font-size: 1.2rem; font-weight: bold; color: #333; margin: 10px 0; }
+    .achievement-desc { font-size: 1rem; color: #888; }
+    .download-btn { background: linear-gradient(145deg, #FFD700, #FFA500); color: white; border: none; padding: 15px 30px; border-radius: 15px; font-weight: bold; font-size: 1.1rem; cursor: pointer; margin-top: 20px; display: none; }
+  </style>
+</head>
+<body>
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+  </div>
+  
+  <div class="top-buttons">
+    <a href="grammar.html" class="back-btn">←</a>
+  </div>
+
+  <div class="achievements-container">
+    <h2 class="achievements-title">🏆 Достижения</h2>
+    <div class="achievements-grid" id="AchievementsGrid"></div>
+    <button class="download-btn" id="downloadBtn" onclick="downloadCert()">📜 Download Certificate</button>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // Check all 6 topics
+      let completedTopics = 0;
+      
+      // Topic 1 - Articles (lesson1_1, lesson1_2)
+      if (localStorage.getItem('topic1_completed') || localStorage.getItem('grammarland_progress')) completedTopics++;
+      // Topic 2 - Pronouns (lesson2_1)
+      if (localStorage.getItem('topic2_completed') || localStorage.getItem('grammarland_progress2')) completedTopics++;
+      // Topic 3 - Plural (lesson3_1)
+      if (localStorage.getItem('topic3_completed') || localStorage.getItem('grammarland_progress3')) completedTopics++;
+      // Topic 4 - Verb to be
+      if (localStorage.getItem('topic4_completed')) completedTopics++;
+      // Topic 5 - Verb can
+      if (localStorage.getItem('topic5_completed')) completedTopics++;
+      // Topic 6 - Have got
+      if (localStorage.getItem('topic6_completed')) completedTopics++;
+
+      const achievements = [
+        { name: 'Bronze', icon: '🥉', desc: '2 темы', done: completedTopics >= 2 },
+        { name: 'Silver', icon: '🥈', desc: '4 темы', done: completedTopics >= 4 },
+        { name: 'Gold', icon: '🥇', desc: '6 тем', done: completedTopics >= 6 },
+        { name: 'Certificate', icon: '📜', desc: 'Все сделаны!', done: completedTopics >= 6 }
+      ];
+
+      const grid = document.getElementById('AchievementsGrid');
+      grid.innerHTML = achievements.map(a => `
+        <div class="achievement-card ${a.done ? '' : 'locked'}">
+          <div class="achievement-icon">${a.done ? a.icon : '🔒'}</div>
+          <div class="achievement-name">${a.name}</div>
+          <div class="achievement-desc">${a.desc}</div>
+        </div>
+      `).join('');
+
+      if (completedTopics >= 6) {
+        document.getElementById('downloadBtn').style.display = 'inline-block';
+      }
+      
+      // Show count in console for debugging
+      console.log('Пройдено тем:', completedTopics);
+    });
+
+    function downloadCert() {
+      let completedTopics = 0;
+      const keys = ['topic1_completed','topic2_completed','topic3_completed','topic4_completed','topic5_completed','topic6_completed'];
+      keys.forEach(k => { if (localStorage.getItem(k)) completedTopics++; });
+      
+      const text = `GRAMMARLAND CERTIFICATE\n\nПройдено тем: ${completedTopics}/6\nДата: ${new Date().toLocaleDateString()}`;
+      const b = new Blob([text], {type:'text/plain'});
+      const u = URL.createObjectURL(b);
+      const a = document.createElement('a');
+      a.href = u;
+      a.download = 'GrammarLand.txt';
+      a.click();
+    }
+  </script>
+</body>
+</html>

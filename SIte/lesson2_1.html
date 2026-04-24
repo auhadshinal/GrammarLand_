@@ -1,0 +1,946 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pronouns - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body {
+      font-family: 'Century Gothic', sans-serif;
+      margin: 0;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%);
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    .bg-layer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sun {
+      position: absolute;
+      top: 25px;
+      right: 120px;
+      width: 90px;
+      height: 90px;
+      background: radial-gradient(circle, #FFF59D 0%, #FFEE58 50%, #FDD835 100%);
+      border-radius: 50%;
+      box-shadow: 0 0 80px #FFEE58, 0 0 120px rgba(255,235,59,0.5);
+    }
+
+    .cloud {
+      position: absolute;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+      border-radius: 100px;
+      opacity: 0.95;
+    }
+
+    .cloud::before, .cloud::after {
+      content: '';
+      position: absolute;
+      background: linear-gradient(180deg, #ffffff 0%, #f0f0f0 100%);
+      border-radius: 50%;
+    }
+
+    .cloud-1 { width: 140px; height: 50px; top: 12%; left: -200px; animation: float 35s linear infinite; }
+    .cloud-1::before { width: 70px; height: 70px; top: -35px; left: 20px; }
+    .cloud-1::after { width: 50px; height: 50px; top: -22px; left: 70px; }
+
+    .cloud-2 { width: 120px; height: 45px; top: 5%; left: -200px; animation: float 40s linear infinite; animation-delay: 8s; }
+
+    @keyframes float {
+      0% { transform: translateX(-200px); }
+      100% { transform: translateX(calc(100vw + 200px)); }
+    }
+
+    .hills {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 220px;
+    }
+
+    .hill {
+      position: absolute;
+      border-radius: 50% 50% 0 0;
+    }
+
+    .hill-1 { width: 60%; height: 180px; background: linear-gradient(180deg, #7CB342 0%, #558B2F 100%); left: -10%; bottom: 0; }
+    .hill-2 { width: 55%; height: 150px; background: linear-gradient(180deg, #8BC34A 0%, #689F38 100%); right: -15%; bottom: 0; }
+    .hill-3 { width: 40%; height: 120px; background: linear-gradient(180deg, #9CCC65 0%, #7CB342 100%); left: 30%; bottom: 0; }
+    .hill-4 { width: 35%; height: 100px; background: linear-gradient(180deg, #AED581 0%, #8BC34A 100%); left: 5%; bottom: 0; }
+
+    .grass {
+      position: absolute;
+      bottom: 90px;
+      width: 100%;
+    }
+
+    .grass-blade {
+      position: absolute;
+      bottom: 0;
+      width: 3px;
+      height: 25px;
+      background: linear-gradient(180deg, #7CB342 0%, #558B2F 100%);
+      border-radius: 50% 50% 0 0;
+      transform-origin: bottom;
+      animation: grass-wave 3s ease-in-out infinite;
+    }
+
+    @keyframes grass-wave {
+      0%, 100% { transform: rotate(-10deg); }
+      50% { transform: rotate(10deg); }
+    }
+
+    .ground {
+      position: absolute;
+      bottom: 0;
+      width: 100%;
+      height: 95px;
+      background: linear-gradient(180deg, #7CB342 0%, #558B2F 50%, #33691E 100%);
+    }
+
+    .flower {
+      position: absolute;
+      z-index: 3;
+      animation: flower-sway 2s ease-in-out infinite;
+    }
+
+    @keyframes flower-sway {
+      0%, 100% { transform: rotate(-5deg); }
+      50% { transform: rotate(5deg); }
+    }
+
+    .top-bar {
+      position: relative;
+      z-index: 10;
+      background: white;
+      padding: 15px;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+.logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+
+    @keyframes rainbow {
+      to { background-position: 200% center; }
+    }
+
+.home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+
+    .points-counter {
+      position: fixed;
+      top: 90px;
+      left: 20px;
+      background: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-size: 1.3rem;
+      font-weight: bold;
+      color: #87CEEB;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+      z-index: 100;
+    }
+
+    .main-content {
+      position: relative;
+      z-index: 5;
+      padding: 100px 20px 20px;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .lesson-card {
+      background: white;
+      border-radius: 25px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+      margin-bottom: 20px;
+    }
+
+    .screen-title {
+      text-align: center;
+      color: #87CEEB;
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    .rule-box {
+      background: #f5f5f5;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .pronoun-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin: 20px 0;
+      font-size: 1.1rem;
+    }
+
+    .pronoun-table th {
+      background: #87CEEB;
+      color: white;
+      padding: 15px;
+      border-radius: 10px 10px 0 0;
+    }
+
+    .pronoun-table td {
+      padding: 12px 15px;
+      border: 1px solid #e0e0e0;
+      text-align: center;
+    }
+
+    .pronoun-table tr:nth-child(even) {
+      background: #f9f9f9;
+    }
+
+    .example-box {
+      background: #E3F2FD;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .example-box h3 {
+      color: #1976D2;
+      margin-top: 0;
+    }
+
+    .example-item {
+      display: flex;
+      align-items: center;
+      margin: 15px 0;
+      gap: 15px;
+    }
+
+    .example-emoji {
+      font-size: 40px;
+    }
+
+    .next-btn {
+      display: block;
+      margin: 20px auto 0;
+      padding: 15px 40px;
+      font-size: 1.2rem;
+      background: linear-gradient(135deg, #87CEEB, #4FC3F7);
+      color: white;
+      border: none;
+      border-radius: 25px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .option-btn {
+      display: block;
+      width: 200px;
+      margin: 10px auto;
+      padding: 15px 30px;
+      font-size: 1.3rem;
+      background: linear-gradient(135deg, #E3F2FD, #BBDEFB);
+      color: #1976D2;
+      border: 3px solid #87CEEB;
+      border-radius: 20px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .option-btn:hover {
+      background: linear-gradient(135deg, #87CEEB, #4FC3F7);
+      color: white;
+    }
+
+    .task-box {
+      background: #FFF8E1;
+      border-radius: 15px;
+      padding: 20px;
+      margin: 15px 0;
+    }
+
+    .task-item {
+      margin: 15px 0;
+      font-size: 1.2rem;
+    }
+
+    .task-item input {
+      padding: 8px 15px;
+      font-size: 1.1rem;
+      border: 2px solid #87CEEB;
+      border-radius: 10px;
+      width: 80px;
+      text-align: center;
+    }
+
+    .task-item input.correct {
+      background: #C8E6C9;
+      border-color: #4CAF50;
+    }
+
+    .task-item input.wrong {
+      background: #FFCDD2;
+      border-color: #F44336;
+    }
+
+    .feedback {
+      text-align: center;
+      padding: 15px;
+      margin: 15px 0;
+      border-radius: 15px;
+      display: none;
+    }
+
+    .feedback.show {
+      display: block;
+    }
+
+    .feedback.correct {
+      background: #E8F5E9;
+      color: #4CAF50;
+      font-size: 1.2rem;
+    }
+
+    .feedback.wrong {
+      background: #FFEBEE;
+      color: #F44336;
+      font-size: 1.2rem;
+    }
+
+    .feedback .try-again {
+      background: #FF9800;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 10px;
+      cursor: pointer;
+      margin-top: 10px;
+      font-weight: bold;
+    }
+
+    .help-btn {
+      background: #2196F3;
+      color: white;
+      border: none;
+      padding: 8px 15px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      margin-bottom: 10px;
+    }
+
+    .help-box {
+      background: #E3F2FD;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 15px;
+      text-align: center;
+      line-height: 1.8;
+    }
+
+    .help-box button {
+      background: #4CAF50;
+      color: white;
+      border: none;
+      padding: 8px 20px;
+      border-radius: 8px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    .completion-card {
+      text-align: center;
+      padding: 40px;
+    }
+
+    .completion-sticker {
+      font-size: 80px;
+      margin-bottom: 20px;
+    }
+
+    .help-btn {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      width: 35px;
+      height: 35px;
+      border-radius: 50%;
+      background: #FF9800;
+      color: white;
+      border: none;
+      font-size: 18px;
+      font-weight: bold;
+      cursor: pointer;
+      z-index: 100;
+    }
+
+    .help-btn:hover {
+      background: #F57C00;
+    }
+
+    .lesson-card {
+      position: relative;
+    }
+
+    .help-popup {
+      display: none;
+      position: fixed;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      background: white;
+      padding: 20px;
+      border-radius: 15px;
+      box-shadow: 0 5px 30px rgba(0,0,0,0.3);
+      z-index: 200;
+      max-width: 400px;
+      max-height: 80vh;
+      overflow-y: auto;
+    }
+
+    .help-popup.show {
+      display: block;
+    }
+
+    .help-overlay {
+      display: none;
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0,0,0,0.5);
+      z-index: 150;
+    }
+
+    .help-overlay.show {
+      display: block;
+    }
+
+    .help-close {
+      position: absolute;
+      top: 10px;
+      right: 15px;
+      font-size: 24px;
+      cursor: pointer;
+      color: #666;
+    }
+
+    @media (max-width: 600px) {
+      .pronoun-table {
+        font-size: 0.9rem;
+      }
+      .screen-title {
+        font-size: 1.5rem;
+      }
+    }
+
+  </style>
+</head>
+<body>
+
+
+  <!-- Background -->
+  <div class="bg-layer">
+    <div class="sun"></div>
+    <div class="cloud cloud-1"></div>
+    <div class="cloud cloud-2"></div>
+    <div class="hills">
+      <div class="hill hill-1"></div>
+      <div class="hill hill-4"></div>
+      <div class="hill hill-3"></div>
+      <div class="hill hill-2"></div>
+    </div>
+    <div class="ground"></div>
+    <div class="grass">
+      <div class="grass-blade" style="left: 2%;"></div>
+      <div class="grass-blade" style="left: 5%; animation-delay: 0.1s;"></div>
+      <div class="grass-blade" style="left: 8%; animation-delay: 0.2s;"></div>
+      <div class="grass-blade" style="left: 11%; animation-delay: 0.3s;"></div>
+      <div class="grass-blade" style="left: 14%; animation-delay: 0.4s;"></div>
+      <div class="grass-blade" style="left: 17%; animation-delay: 0.5s;"></div>
+      <div class="grass-blade" style="left: 20%; animation-delay: 0.6s;"></div>
+      <div class="grass-blade" style="left: 23%; animation-delay: 0.7s;"></div>
+      <div class="grass-blade" style="left: 26%; animation-delay: 0.8s;"></div>
+      <div class="grass-blade" style="left: 29%; animation-delay: 0.9s;"></div>
+      <div class="grass-blade" style="left: 32%; animation-delay: 1s;"></div>
+      <div class="grass-blade" style="left: 35%; animation-delay: 1.1s;"></div>
+      <div class="grass-blade" style="left: 38%; animation-delay: 1.2s;"></div>
+      <div class="grass-blade" style="left: 41%; animation-delay: 1.3s;"></div>
+      <div class="grass-blade" style="left: 44%; animation-delay: 1.4s;"></div>
+      <div class="grass-blade" style="left: 47%; animation-delay: 1.5s;"></div>
+      <div class="grass-blade" style="left: 50%; animation-delay: 1.6s;"></div>
+      <div class="grass-blade" style="left: 53%; animation-delay: 1.7s;"></div>
+      <div class="grass-blade" style="left: 56%; animation-delay: 1.8s;"></div>
+      <div class="grass-blade" style="left: 59%; animation-delay: 1.9s;"></div>
+      <div class="grass-blade" style="left: 62%; animation-delay: 2s;"></div>
+      <div class="grass-blade" style="left: 65%; animation-delay: 2.1s;"></div>
+      <div class="grass-blade" style="left: 68%; animation-delay: 2.2s;"></div>
+      <div class="grass-blade" style="left: 71%; animation-delay: 2.3s;"></div>
+      <div class="grass-blade" style="left: 74%; animation-delay: 2.4s;"></div>
+      <div class="grass-blade" style="left: 77%; animation-delay: 2.5s;"></div>
+      <div class="grass-blade" style="left: 80%; animation-delay: 2.6s;"></div>
+      <div class="grass-blade" style="left: 83%; animation-delay: 2.7s;"></div>
+      <div class="grass-blade" style="left: 86%; animation-delay: 2.8s;"></div>
+      <div class="grass-blade" style="left: 89%; animation-delay: 2.9s;"></div>
+      <div class="grass-blade" style="left: 92%; animation-delay: 3s;"></div>
+      <div class="grass-blade" style="left: 95%; animation-delay: 3.1s;"></div>
+      <div class="grass-blade" style="left: 98%; animation-delay: 3.2s;"></div>
+    </div>
+    <div class="flower" style="left: 3%; bottom: 25px;">🌸</div>
+    <div class="flower" style="left: 10%; bottom: 30px;">🌸</div>
+    <div class="flower" style="left: 20%; bottom: 28px;">🌸</div>
+    <div class="flower" style="left: 30%; bottom: 32px;">🌸</div>
+    <div class="flower" style="left: 40%; bottom: 26px;">🌸</div>
+    <div class="flower" style="left: 50%; bottom: 30px;">🌸</div>
+    <div class="flower" style="left: 60%; bottom: 28px;">🌸</div>
+    <div class="flower" style="left: 70%; bottom: 32px;">🌸</div>
+    <div class="flower" style="left: 80%; bottom: 26px;">🌸</div>
+    <div class="flower" style="left: 90%; bottom: 30px;">🌸</div>
+  </div>
+
+  <!-- Top bar -->
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="goBack()">←</button>
+  </div>
+
+  <!-- Points counter -->
+  <div class="points-counter">⭐ <span id="pointsDisplay">0</span></div>
+
+  <!-- Help overlay -->
+  <div class="help-overlay" id="helpOverlay" onclick="hideHelp()"></div>
+  
+  <!-- Help popup -->
+  <div class="help-popup" id="helpPopup">
+    <span class="help-close" onclick="hideHelp()">×</span>
+    <h3 style="color:#87CEEB;margin-top:0;">👤 Местоимения</h3>
+    <div style="background:#FFF8E1;padding:15px;border-radius:10px;margin:10px 0;">
+      <b>Кратко:</b><br><br>
+      <b>I</b> — я<br>
+      <b>you</b> — ты / вы<br>
+      <b>he</b> — он<br>
+      <b>she</b> — она<br>
+      <b>it</b> — оно<br>
+      <b>we</b> — мы<br>
+      <b>they</b> — они<br><br>
+      <b>he, she</b> — для людей (он, она)<br>
+      <b>it</b> — для предметов и животных (оно)
+    </div>
+    <p style="font-size:0.9rem;color:#666;">Запомни: people = he/she, things = it!</p>
+  </div>
+
+  <!-- Main content -->
+  <div class="main-content">
+    <!-- Screen 1: Intro -->
+    <div class="lesson-card" id="screen1">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">👤 Subject Pronouns</h2>
+      <p style="font-size:1.2rem;margin:15px 0;text-align:center;">Изучаем местоимения!</p>
+      <button class="next-btn" onclick="show(2)" style="margin-bottom:15px;background:#87CEEB;">📖 Изучать правило</button>
+      <button class="next-btn" onclick="show(7)" style="background:#4CAF50;">✏️ Начать задания</button>
+    </div>
+
+    <!-- Screen 2: What is pronoun? -->
+    <div class="lesson-card" id="screen2" style="display:none;">
+      <h2 class="screen-title">❓ Что такое местоимение?</h2>
+      
+      <div class="rule-box" style="background:#FFF8E1;">
+        <p style="font-size:1.2rem;margin:15px 0;">
+          <b>Местоимение</b> — это слово, которое заменяет имя человека или название предмета.
+        </p>
+        <p style="font-size:1.1rem;">
+          Примеры: <b>I</b> (я), <b>you</b> (ты/вы), <b>he</b> (он), <b>she</b> (она), <b>it</b> (оно), <b>we</b> (мы), <b>they</b> (они).
+        </p>
+      </div>
+
+      <div class="example-box">
+        <h3>💡 Запомни!</h3>
+        <p>Вместо имени человека или названия предмета мы используем местоимение, чтобы не повторять одно и то же слово.</p>
+        <div class="example-item">
+          <span class="example-emoji">👧</span>
+          <span>Вместо "Helen" говорим <b>she</b> (она)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">📚</span>
+          <span>Вместо "book" говорим <b>it</b> (оно)</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="show(3)">NEXT →</button>
+    </div>
+
+    <!-- Screen 3: Table -->
+    <div class="lesson-card" id="screen3" style="display:none;">
+      <h2 class="screen-title">👤 Таблица местоимений</h2>
+      
+      <table class="pronoun-table">
+        <tr>
+          <th>Лицо</th>
+          <th>Единственное число</th>
+          <th>Множественное число</th>
+        </tr>
+        <tr>
+          <td>1-е лицо</td>
+          <td><b>I</b> (я)</td>
+          <td><b>We</b> (мы)</td>
+        </tr>
+        <tr>
+          <td>2-е лицо</td>
+          <td><b>You</b> (ты / вы)</td>
+          <td><b>You</b> (вы)</td>
+        </tr>
+        <tr>
+          <td>3-е лицо</td>
+          <td><b>He</b> (он), <b>She</b> (она), <b>It</b> (оно)</td>
+          <td><b>They</b> (они)</td>
+        </tr>
+      </table>
+
+      <button class="next-btn" onclick="show(4)">NEXT →</button>
+    </div>
+
+    <!-- Screen 4: When to use pronouns -->
+    <div class="lesson-card" id="screen4" style="display:none;">
+      <h2 class="screen-title">📖 Когда использовать местоимения?</h2>
+      
+      <div class="example-box">
+        <h3>👨‍👩‍👧‍👦 Вместо имён людей:</h3>
+        <div class="example-item">
+          <span class="example-emoji">👧</span>
+          <span>Pam → <b>she</b> (она)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">👦</span>
+          <span>Bob → <b>he</b> (он)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">👧👦</span>
+          <span>Pam and Bob → <b>they</b> (они)</span>
+        </div>
+      </div>
+
+      <div class="example-box">
+        <h3>📦 Вместо названий предметов и животных:</h3>
+        <div class="example-item">
+          <span class="example-emoji">📚</span>
+          <span>book / книга → <b>it</b> (оно)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🐰</span>
+          <span>rabbit / кролик → <b>it</b> (оно)</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="show(5)">NEXT →</button>
+    </div>
+
+    <!-- Screen 5: Animals rule -->
+    <div class="lesson-card" id="screen5" style="display:none;">
+      <h2 class="screen-title">🐾 Особое правило для животных</h2>
+      
+      <div class="example-box" style="background:#E8F5E9;">
+        <h3>🏠 Домашние животные</h3>
+        <p>Если питомец твой или чей-то, и ты знаешь, мальчик это или девочка, используй <b>he</b> (он) или <b>she</b> (она)!</p>
+        <div class="example-item">
+          <span class="example-emoji">🐱</span>
+          <span>Fluffy — моя кошка. <b>She</b> is cute. (Пушистик — моя кошка. <b>Она</b> милая.)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🐕</span>
+          <span>Spot — его собака. <b>He</b> is big. (Пятнышко — его собака. <b>Он</b> большой.)</span>
+        </div>
+      </div>
+
+      <div class="example-box" style="background:#FFEBEE;">
+        <h3>🦊 Другие животные</h3>
+        <p>Если животное дикое, незнакомое или ты не знаешь его пол, используй <b>it</b> (оно)!</p>
+        <div class="example-item">
+          <span class="example-emoji">🐰</span>
+          <span>I see a rabbit. <b>It</b> is small. (Я вижу кролика. <b>Оно</b> маленькое.)</span>
+        </div>
+        <div class="example-item">
+          <span class="example-emoji">🐦</span>
+          <span>Look at the bird! <b>It</b> is flying. (Посмотри на птицу! <b>Оно</b> летит.)</span>
+        </div>
+      </div>
+
+      <button class="next-btn" onclick="show(7)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <!-- Screen 7: Task 1 - Choose pronouns -->
+    <div class="lesson-card" id="screen7" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Часть 1: Подбери местоимения</h2>
+      <p style="font-size:1rem;margin-bottom:15px;">He, she, we, they, you.</p>
+      <p style="font-size:1.1rem;margin-bottom:15px;">He, she, we, they, you.</p>
+      
+      <div class="task-box">
+        <div class="task-item">👧 Helen — <input type="text" id="task1_1" placeholder="?"></div>
+        <div class="task-item">👧👤 Helen and I — <input type="text" id="task1_2" placeholder="?"></div>
+        <div class="task-item">👧 Ann — <input type="text" id="task1_3" placeholder="?"> &nbsp; 👦 Mike — <input type="text" id="task1_4" placeholder="?"></div>
+        <div class="task-item">👧👦 Helen and Mike — <input type="text" id="task1_5" placeholder="?"></div>
+        <div class="task-item">🐕👦 Dog and Mike — <input type="text" id="task1_6" placeholder="?"></div>
+        <div class="task-item">👩👨 Mum and dad — <input type="text" id="task1_7" placeholder="?"></div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask1()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask1"></div>
+      <button class="next-btn" id="btnTask1" onclick="show(8)" style="display:none;">ДАЛЕЕ →</button>
+    </div>
+
+    <!-- Screen 8: Task 2 - Items -->
+    <div class="lesson-card" id="screen8" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Часть 2: Предметы и животные</h2>
+      <p style="font-size:1rem;margin-bottom:15px;">Напиши местоимение (he / she / it / they):</p>
+      
+      <div class="task-box">
+        <div class="task-item">🐱 A cat — <input type="text" id="task2_1" placeholder="?"></div>
+        <div class="task-item">📖 A book — <input type="text" id="task2_2" placeholder="?"></div>
+        <div class="task-item">✏️🖍️ Friends — <input type="text" id="task2_3" placeholder="?"></div>
+        <div class="task-item">✏️ A pen — <input type="text" id="task2_4" placeholder="?"></div>
+        <div class="task-item">👦 Ben — <input type="text" id="task2_5" placeholder="?"></div>
+        <div class="task-item">👫 Classmates — Ted — <input type="text" id="task2_6" placeholder="?"></div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask2()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask2"></div>
+      <button class="next-btn" id="btnTask2" onclick="show(9)" style="display:none;">ДАЛЕЕ →</button>
+    </div>
+
+    <!-- Screen 9: Task 3 - Translate -->
+    <div class="lesson-card" id="screen9" style="display:none;">
+      <button class="help-btn" onclick="showHelp()">?</button>
+      <h2 class="screen-title">✏️ Часть 3: Напиши перевод</h2>
+      <p style="font-size:1rem;margin-bottom:15px;">Напиши перевод местоимений на русском:</p>
+      
+      <div class="task-box">
+        <div class="task-item">I — <input type="text" id="task3_1" placeholder="?"></div>
+        <div class="task-item">you — <input type="text" id="task3_2" placeholder="?"></div>
+        <div class="task-item">he — <input type="text" id="task3_3" placeholder="?"></div>
+        <div class="task-item">she — <input type="text" id="task3_4" placeholder="?"></div>
+        <div class="task-item">it — <input type="text" id="task3_5" placeholder="?"></div>
+        <div class="task-item">we — <input type="text" id="task3_6" placeholder="?"></div>
+        <div class="task-item">they — <input type="text" id="task3_7" placeholder="?"></div>
+      </div>
+      
+      <button class="next-btn" onclick="checkTask3()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fbTask3"></div>
+      <button class="next-btn" id="btnTask3" onclick="show(10)" style="display:none;">ДАЛЕЕ →</button>
+    </div>
+
+    <!-- Screen 10: Completion -->
+    <div class="lesson-card" id="screen10" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Местоимения"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPoints">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">0</span></p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="localStorage.setItem('topic2_completed','true');window.location.href='grammar.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">К ТЕМАМ</button>
+        </div>
+        <button class="next-btn" onclick="resetAndRestart()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;">Повторить тему 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let points = 0;
+    let sectionsDone = 0;
+    
+    // Load progress
+    window.onload = function() {
+      var saved = localStorage.getItem('grammarland_progress2');
+      if(saved) {
+        var p = JSON.parse(saved);
+        points = p.points || 0;
+        sectionsDone = p.sections || 0;
+        document.getElementById('pointsDisplay').innerText = points;
+        
+        if(sectionsDone >= 3) {
+          show(10);
+        } else if(sectionsDone >= 2) {
+          show(8);
+        } else if(sectionsDone >= 1) {
+          show(7);
+        }
+      } else {
+        // No saved progress - show first screen
+        show(1);
+      }
+    };
+    
+    function saveProgress() {
+      localStorage.setItem('grammarland_progress2', JSON.stringify({
+        points: points,
+        sections: sectionsDone
+      }));
+    }
+    
+    // Save progress when leaving
+    window.addEventListener('beforeunload', function() {
+      saveProgress();
+    });
+    
+    function goBack() {
+      saveProgress();
+      window.location.href = 'grammar.html';
+    }
+    
+    function resetAndRestart() {
+      localStorage.removeItem('grammarland_progress2');
+      points = 0;
+      sectionsDone = 0;
+      document.getElementById('pointsDisplay').innerText = '0';
+      show(1);
+    }
+    
+    function show(n) {
+      document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none');
+      document.getElementById('screen'+n).style.display = 'block';
+    }
+
+    function checkTask1() {
+      const answers = {
+        'task1_1': 'she',
+        'task1_2': 'we',
+        'task1_3': 'she',
+        'task1_4': 'he',
+        'task1_5': 'they',
+        'task1_6': 'they',
+        'task1_7': 'they'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const input = document.getElementById(id);
+        const val = input.value.trim().toLowerCase();
+        if(val === answers[id]) {
+          correct++;
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+        } else if(val !== '') {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      }
+      
+      if(correct >= 6) {
+        document.getElementById('fbTask1').className = 'feedback show correct';
+        document.getElementById('fbTask1').innerHTML = '✅ Правильно: ' + correct + '/8! +10 баллов';
+        points += 10;
+        document.getElementById('pointsDisplay').innerText = points;
+        sectionsDone = 1;
+        saveProgress();
+      } else {
+        document.getElementById('fbTask1').className = 'feedback show wrong';
+        document.getElementById('fbTask1').innerHTML = '❌ Правильно: ' + correct + '/8. Нужно ещё постараться!';
+      }
+      document.getElementById('btnTask1').style.display = 'block';
+    }
+
+    function checkTask2() {
+      const answers = {
+        'task2_1': 'it',
+        'task2_2': 'it',
+        'task2_3': 'they',
+        'task2_4': 'it',
+        'task2_5': 'he',
+        'task2_6': 'they'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const input = document.getElementById(id);
+        const val = input.value.trim().toLowerCase();
+        if(val === answers[id]) {
+          correct++;
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+        } else if(val !== '') {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      }
+      
+      if(correct >= 4) {
+        document.getElementById('fbTask2').className = 'feedback show correct';
+        document.getElementById('fbTask2').innerHTML = '✅ Правильно: ' + correct + '/6! +15 баллов';
+        points += 15;
+        document.getElementById('pointsDisplay').innerText = points;
+        sectionsDone = 2;
+        saveProgress();
+      } else {
+        document.getElementById('fbTask2').className = 'feedback show wrong';
+        document.getElementById('fbTask2').innerHTML = '❌ Правильно: ' + correct + '/6. Попробуй ещё! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';
+      }
+      document.getElementById('btnTask2').style.display = 'block';
+    }
+
+    function checkTask3() {
+      const answers = {
+        'task3_1': 'я',
+        'task3_2': 'ты',
+        'task3_3': 'он',
+        'task3_4': 'она',
+        'task3_5': 'оно',
+        'task3_6': 'мы',
+        'task3_7': 'они'
+      };
+      
+      let correct = 0;
+      for(let id in answers) {
+        const input = document.getElementById(id);
+        const val = input.value.trim().toLowerCase();
+        if(val === answers[id] || val === answers[id].replace('ты','вы')) {
+          correct++;
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+        } else if(val !== '') {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      }
+      
+      if(correct >= 5) {
+        document.getElementById('fbTask3').className = 'feedback show correct';
+        document.getElementById('fbTask3').innerHTML = '✅ Правильно: ' + correct + '/7! +25 баллов';
+        points += 25;
+        document.getElementById('pointsDisplay').innerText = points;
+        sectionsDone = 3;
+        saveProgress();
+        document.getElementById('finalPoints').innerHTML = 'Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">' + points + '</span>';
+        show(10);
+      } else {
+        document.getElementById('fbTask3').className = 'feedback show wrong';
+        document.getElementById('fbTask3').innerHTML = '❌ Правильно: ' + correct + '/7. Надо ещё постараться!';
+      }
+      document.getElementById('btnTask3').style.display = 'block';
+    }
+    
+    window.addEventListener('beforeunload', function() {
+      saveProgress();
+    });
+    
+    function showHelp() {
+      document.getElementById('helpOverlay').classList.add('show');
+      document.getElementById('helpPopup').classList.add('show');
+    }
+    
+    function hideHelp() {
+      document.getElementById('helpOverlay').classList.remove('show');
+      document.getElementById('helpPopup').classList.remove('show');
+    }
+  </script>
+</body>
+</html>

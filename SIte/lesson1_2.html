@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>The - GrammarLand</title>
+  <style>
+    body { font-family: Century Gothic, sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); }
+    .top-bar { background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-size: 2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; }
+    .points-counter { position: fixed; top: 80px; left: 20px; background: white; padding: 8px 15px; border-radius: 15px; font-weight: bold; color: #FFB74D; }
+    .main-content { padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .lesson-card { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; }
+    h2 { text-align: center; color: #FFB6C1; }
+    .btn { display: block; margin: 15px auto; padding: 12px 30px; font-size: 1.1rem; background: #FFB6C1; color: white; border: none; border-radius: 25px; cursor: pointer; }
+    .btn:hover { background: #F48FB1; }
+    .rule-box { background: #FCE4EC; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .word-btn { padding: 10px 15px; border-radius: 10px; background: #f0f0f0; cursor: pointer; display: inline-block; margin: 5px; user-select: none; }
+    .word-btn:hover { background: #e0e0e0; }
+    .word-btn.selected { background: #FFB6C1; color: white; }
+    .word-btn.correct { background: #4CAF50; color: white; }
+    .word-btn.wrong { background: #F44336; color: white; }
+    .task-box { text-align: center; }
+    .feedback { text-align: center; padding: 10px; margin: 10px 0; display: none; }
+    .show { display: block; }
+    .correct-msg { background: #FCE4EC; color: #E91E63; }
+    .wrong-msg { background: #FFEBEE; color: #F44336; }
+    .hidden { display: none; }
+    .input-field { padding: 8px 12px; border-radius: 8px; border: 2px solid #ddd; font-size: 1rem; width: 120px; }
+    .input-field.correct { border-color: #4CAF50; background: #E8F5E9; }
+    .input-field.wrong { border-color: #F44336; background: #FFEBEE; }
+    .answer-icon { font-size: 1.2rem; }
+
+  </style>
+</head>
+<body>
+  
+
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="location.href='grammar.html'">←</button>
+  </div>
+  <div class="points-counter">⭐ <span id="pts">0</span></div>
+
+  <div class="main-content">
+    <div class="lesson-card" id="s1">
+      <h2>📰 Артикль THE</h2>
+      <p style="text-align:center;">Определённый артикль "the"!</p>
+      <button class="btn" onclick="show(2)">📖 Правила</button>
+      <button class="btn" onclick="show(3)" style="background:#4CAF50;">✏️ Задания</button>
+    </div>
+
+    <div class="lesson-card hidden" id="s2">
+      <h2>📖 Артикль THE</h2>
+      <div class="rule-box">
+        <p><b>Определённый артикль "the"</b> переводится как "этот/эти, тот/те".</p>
+        <p><b>Когда используется THE:</b></p>
+        <ul>
+          <li>С существительными единственного и множественного числа</li>
+          <li>Когда говорим об определённом предмете</li>
+          <li>Когда предмет уже упомянут</li>
+        </ul>
+      </div>
+      <button class="btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <div class="lesson-card hidden" id="s3">
+      <h2>✏️ Найди слова с the</h2>
+      <p>Нажми на все слова с артиклем the:</p>
+      <div class="task-box" id="wordsArea"></div>
+      <button class="btn" onclick="check()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb"></div>
+      <button class="btn hidden" id="btn1" onclick="show(4)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card hidden" id="s4">
+      <h2>✏️ Итоговый тест</h2>
+      <p>Заполни пробелы артиклем a / an / the:</p>
+      <div class="task-box" style="text-align:left; max-width:600px; margin:0 auto;">
+        <p><b>1.</b> I can see <input type="text" id="q1a" class="input-field" placeholder="_"> dog. <input type="text" id="q1b" class="input-field" placeholder="_"> dog is brown.</p>
+        <p><b>2.</b> I can see <input type="text" id="q2a" class="input-field" placeholder="_"> cat. <input type="text" id="q2b" class="input-field" placeholder="_"> cat is white.</p>
+        <p><b>3.</b> I can see <input type="text" id="q3a" class="input-field" placeholder="_"> ant. <input type="text" id="q3b" class="input-field" placeholder="_"> ant is red.</p>
+        <p><b>4.</b> I can see <input type="text" id="q4a" class="input-field" placeholder="_"> elephant. <input type="text" id="q4b" class="input-field" placeholder="_"> elephant is grey.</p>
+        <p><b>5.</b> I can see <input type="text" id="q5a" class="input-field" placeholder="_"> crocodile. <input type="text" id="q5b" class="input-field" placeholder="_"> crocodile is green.</p>
+      </div>
+      <div class="rule-box" style="margin-top:15px;">
+        <p><b>Правила:</b> a — dog, cat, ant; an — elephant, crocodile</p>
+      </div>
+      <button class="btn" onclick="checkTest()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb2"></div>
+      <button class="btn hidden" id="btn2" onclick="show(5)">ЗАВЕРШИТЬ</button>
+    </div>
+
+    <div class="lesson-card hidden" id="s5">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Артикль The"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPts">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;"><span id="finalPtsNum">0</span></span></p>
+        <div style="margin:30px 0;">
+          <button class="btn" onclick="localStorage.setItem('topic1_completed','true');location.href='grammar.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">К ТЕМАМ</button>
+        </div>
+        <button class="btn" onclick="location.reload()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;">Повторить тему 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pts = 0;
+    
+    const words1 = [
+      {text:'A house 🏠', correct:false},
+      {text:'the kite 🪁', correct:true},
+      {text:'seven 7️⃣', correct:false},
+      {text:'is', correct:false},
+      {text:'the book 📚', correct:true},
+      {text:'have', correct:false},
+      {text:'the cat 🐱', correct:true},
+      {text:'fat', correct:false},
+      {text:'the kitten 🐱', correct:true},
+      {text:'the hands ✋', correct:true},
+      {text:'cute', correct:false},
+      {text:'the cake 🎂', correct:true},
+      {text:'a lake 🌊', correct:false},
+      {text:'the cap 🧢', correct:true},
+      {text:'one 1️⃣', correct:false}
+    ];
+    
+    function show(n) {
+      document.querySelectorAll('.lesson-card').forEach(function(c) { c.classList.add('hidden'); });
+      document.getElementById('s'+n).classList.remove('hidden');
+      if(n===3) initWords1();
+    }
+    
+    function initWords1() {
+      let html = '';
+      words1.forEach(function(w,i) {
+        html += '<span class="word-btn" id="w'+i+'" onclick="toggle(\'w'+i+'\')">'+w.text+'</span>';
+      });
+      document.getElementById('wordsArea').innerHTML = html;
+    }
+    
+    function toggle(id) {
+      var el = document.getElementById(id);
+      if(el.classList.contains('selected')) {
+        el.classList.remove('selected');
+      } else {
+        el.classList.add('selected');
+      }
+    }
+    
+    function check() {
+      let correct = 0;
+      let totalWithThe = 0;
+      
+      words1.forEach(function(w,i) {
+        if(w.correct) totalWithThe++;
+        var btn = document.getElementById('w'+i);
+        var isSelected = btn.classList.contains('selected');
+        
+        if(w.correct && isSelected) {
+          btn.classList.add('correct');
+          correct++;
+        } else if(isSelected && !w.correct) {
+          btn.classList.add('wrong');
+        }
+      });
+      
+      if(correct >= 7) {
+        pts += 20;
+        document.getElementById('pts').innerText = pts;
+        document.getElementById('fb').className = 'feedback show correct-msg';
+        document.getElementById('fb').innerHTML = '✅ Молодец! Нашёл ' + correct + ' слов с the! (+20)';
+        document.getElementById('btn1').classList.remove('hidden');
+      } else {
+        document.getElementById('fb').className = 'feedback show wrong-msg';
+        document.getElementById('fb').innerHTML = '❌ Нашёл только ' + correct + '. Нажми на все слова с the!';
+      }
+    }
+    
+    function checkTest() {
+      var answers = {
+        'q1a': 'a', 'q1b': 'The',
+        'q2a': 'a', 'q2b': 'The',
+        'q3a': 'an', 'q3b': 'The',
+        'q4a': 'an', 'q4b': 'The',
+        'q5a': 'a', 'q5b': 'The'
+      };
+      
+      var correct = 0;
+      var total = 10;
+      
+      for(var key in answers) {
+        var input = document.getElementById(key);
+        var val = input.value.trim();
+        var expected = answers[key];
+        
+        if(val.toLowerCase() === expected.toLowerCase()) {
+          input.classList.add('correct');
+          input.classList.remove('wrong');
+          correct++;
+        } else {
+          input.classList.add('wrong');
+          input.classList.remove('correct');
+        }
+      }
+      
+      if(correct >= 8) {
+        pts += 30;
+        document.getElementById('pts').innerText = pts;
+        document.getElementById('fb2').className = 'feedback show correct-msg';
+        document.getElementById('fb2').innerHTML = '✅ Отлично! ' + correct + '/' + total + '! (+30)';
+        document.getElementById('finalPtsNum').innerText = pts;
+        document.getElementById('btn2').classList.remove('hidden');
+      } else {
+        document.getElementById('fb2').className = 'feedback show wrong-msg';
+        document.getElementById('fb2').innerHTML = '❌ Правильно: ' + correct + '/' + total + '. Повтори правила!';
+      }
+    }
+  </script>
+</body>
+</html>

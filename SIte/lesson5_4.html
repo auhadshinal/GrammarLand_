@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verb can: Special Questions - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Century Gothic', sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); position: relative; }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+    .points-counter { position: fixed; top: 80px; left: 20px; background: white; padding: 8px 15px; border-radius: 15px; font-weight: bold; color: #FFB74D; z-index: 100; }
+    .main-content { position: relative; z-index: 5; padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .lesson-card { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; }
+    .screen-title { text-align: center; color: #FFE66D; font-size: 1.8rem; margin-bottom: 15px; }
+    .rule-box { background: #FFFDE7; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .example-item { margin: 8px 0; font-size: 1.1rem; }
+    .next-btn { display: block; margin: 15px auto 0; padding: 12px 30px; font-size: 1.1rem; background: linear-gradient(135deg, #FFE66D, #FFD54F); color: #5D4037; border: none; border-radius: 25px; cursor: pointer; }
+    .task-box { background: #FFFDE7; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .task-item { margin: 15px 0; font-size: 1.1rem; }
+    .task-item input { padding: 8px 12px; font-size: 1rem; border: 2px solid #FBC02D; border-radius: 8px; width: 100%; }
+    .hint-text { color: #2196F3; font-size: 0.9rem; }
+    .completion-card { text-align: center; padding: 30px; }
+    .completion-sticker { font-size: 60px; }
+    .help-box { background: #E3F2FD; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; line-height: 1.8; }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="window.location.href='grammar.html'">←</button>
+  </div>
+  <div class="points-counter">⭐ <span id="pts">0</span></div>
+
+  <div class="main-content">
+    <div class="lesson-card" id="s1">
+      <h2 class="screen-title">💪 Verb can: Special Questions</h2>
+      <p style="text-align:center;">Специальные вопросы с "can"!</p>
+      <button class="next-btn" onclick="show(2)">📖 Правила</button>
+      <button class="next-btn" onclick="show(3)" style="background:#4CAF50;">✏️ Задания</button>
+    </div>
+
+    <div class="lesson-card" id="s2" style="display:none;">
+      <h2 class="screen-title">📖 Специальные вопросы с can</h2>
+      <div class="rule-box">
+        <p>Специальные вопросы начинаются с вопросительного слова (<b>What, Where, Who</b>) и отвечают на конкретный вопрос.</p>
+        <p style="margin-top:15px;"><b>Формула:</b> Вопросительное слово + can + подлежащее + глагол?</p>
+      </div>
+      <div class="rule-box">
+        <div class="example-item">🔍 <b>What</b> can you do? — Что ты умеешь делать?</div>
+        <div class="example-item">🔍 <b>Where</b> can we swim? — Где мы можем плавать?</div>
+        <div class="example-item">🔍 <b>Who</b> can help? — Кто может помочь?</div>
+      </div>
+      <button class="next-btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <div class="lesson-card" id="s3" style="display:none;">
+      <h2 class="screen-title">✏️ Задание</h2>
+      <div class="help-box">
+        <b>Пример:</b> What can you do? → I can swim and dance.<br><br>
+        <b>Напиши свой ответ на каждый вопрос!</b>
+      </div>
+      <div class="task-box">
+        <div class="task-item">
+          <b>1.</b> What can you do?<br>
+          <span class="hint-text">💡 Подсказка: swim, run, dance, jump, play</span><br>
+          <input type="text" id="t1" placeholder="Напиши ответ...">
+        </div>
+        <div class="task-item">
+          <b>2.</b> Where can you run?<br>
+          <span class="hint-text">💡 Подсказка: in the park, at school, at home</span><br>
+          <input type="text" id="t2" placeholder="Напиши ответ...">
+        </div>
+        <div class="task-item">
+          <b>3.</b> Where can you eat pizza?<br>
+          <span class="hint-text">💡 Подсказка: at home, in the cafe, at school</span><br>
+          <input type="text" id="t3" placeholder="Напиши ответ...">
+        </div>
+        <div class="task-item">
+          <b>4.</b> What can cats do?<br>
+          <span class="hint-text">💡 Подсказка: run, jump, sleep, eat</span><br>
+          <input type="text" id="t4" placeholder="Напиши ответ...">
+        </div>
+        <div class="task-item">
+          <b>5.</b> Where can you see a kangaroo?<br>
+          <span class="hint-text">💡 Подсказка: in the zoo, in Australia, in the picture</span><br>
+          <input type="text" id="t5" placeholder="Напиши ответ...">
+        </div>
+      </div>
+      <button class="next-btn" onclick="finish()">ЗАВЕРШИТЬ</button>
+    </div>
+
+    <div class="lesson-card" id="s4" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Special Questions CAN"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;">+30 баллов</p>
+        <p style="margin:20px 0;color:#4CAF50;font-weight:bold;font-size:1.3rem;">🎯 Все темы CAN пройдены!</p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="localStorage.setItem('topic5_completed','true');window.location.href='grammar.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">К ТЕМАМ</button>
+        </div>
+        <button class="next-btn" onclick="location.reload()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;">Повторить 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    function show(n) { document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none'); document.getElementById('s'+n).style.display = 'block'; }
+    function finish() {
+      let answered = 0;
+      for(let i=1; i<=5; i++) {
+        let s = document.getElementById('t'+i);
+        if(s.value.trim() !== '') {
+          answered++;
+          s.style.background = '#FFF9C4';
+        }
+      }
+      if(answered >= 3) {
+        document.getElementById('pts').innerText = '30';
+        show(4);
+      } else {
+        alert('Пожалуйста, ответь хотя бы на 3 вопроса!');
+      }
+    }
+    show(1);
+  </script>
+</body>
+</html>

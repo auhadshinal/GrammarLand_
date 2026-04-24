@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Century Gothic', sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); position: relative; overflow-x: hidden; }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .top-buttons { position: fixed; top: 10px; right: 10px; display: flex; gap: 10px; z-index: 100; align-items: center; }
+    .points-display { background: #FFB74D; color: white; padding: 10px 18px; border-radius: 15px; font-weight: bold; font-size: 1rem; display: flex; align-items: center; gap: 5px; }
+    .achievements-btn { background: linear-gradient(145deg, #FFD700, #FFA500); color: white; width: 45px; height: 45px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-weight: bold; font-size: 1.3rem; display: flex; align-items: center; justify-content: center; text-decoration: none; }
+    .home-btn { background: white; padding: 10px 18px; border-radius: 12px; box-shadow: 0 4px 12px rgba(0,0,0,0.15); font-weight: bold; font-size: 1rem; color: #4CAF50; text-decoration: none; display: flex; align-items: center; }
+    .cloud { position: fixed; background: rgba(255,255,255,0.8); border-radius: 50%; z-index: 1; animation: float 20s infinite linear; }
+    .cloud-1 { width: 100px; height: 40px; top: 10%; left: -100px; animation-delay: 0s; }
+    .cloud-2 { width: 80px; height: 30px; top: 20%; left: -80px; animation-delay: -5s; }
+    .cloud-3 { width: 120px; height: 50px; top: 5%; left: -120px; animation-delay: -10s; }
+    .cloud-4 { width: 90px; height: 35px; top: 25%; left: -90px; animation-delay: -15s; }
+    @keyframes float { from { left: -150px; } to { left: 110%; } }
+    .hills { position: fixed; bottom: 100px; left: 0; right: 0; height: 200px; z-index: 2; }
+    .hill { position: absolute; bottom: 0; border-radius: 50% 50% 0 0; }
+    .hill-1 { width: 40%; height: 150px; left: -10%; background: #6DBF58; }
+    .hill-2 { width: 50%; height: 180px; right: -10%; background: #7DC469; }
+    .hill-3 { width: 35%; height: 120px; left: 20%; background: #8DD679; }
+    .hill-4 { width: 45%; height: 160px; left: 50%; background: #6DBF58; }
+    .ground { position: fixed; bottom: 0; left: 0; right: 0; height: 100px; background: #558B2F; z-index: 3; }
+    .grass { position: fixed; bottom: 90px; left: 0; right: 0; height: 20px; z-index: 4; }
+    .grass-blade { position: absolute; bottom: 0; width: 3px; height: 15px; background: #7CB342; border-radius: 50% 50% 0 0; transform-origin: bottom; animation: sway 2s infinite ease-in-out; }
+    @keyframes sway { 0%, 100% { transform: rotate(-5deg); } 50% { transform: rotate(5deg); } }
+    .topics-container { position: relative; z-index: 5; display: flex; justify-content: center; padding: 20px; }
+    .topics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; max-width: 750px; }
+    .topic-card { background: linear-gradient(145deg, #ffffff, #f5f5f5); border-radius: 20px; padding: 28px 18px; box-shadow: 0 12px 35px rgba(0,0,0,0.18); cursor: pointer; transition: all 0.3s ease; border: 1px solid #eee; display: flex; flex-direction: column; align-items: center; text-align: center; }
+    .topic-card:hover { transform: translateY(-7px); box-shadow: 0 20px 45px rgba(0,0,0,0.22); }
+    
+    .topic-number { width: 36px; height: 36px; border-radius: 50%; display: flex; align-items: center; justify-content: center; color: white; font-weight: bold; font-size: 1rem; margin-bottom: 10px; }
+    .topic-icon { font-size: 2.2rem; display: block; margin: 10px 0; }
+    .topic-name { font-size: 1.05rem; font-weight: 600; color: #333; text-align: center; }
+    .topic-name-ru { font-size: 0.9rem; color: #888; margin-top: 5px; text-align: center; }
+    .verb-overlay { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 200; }
+    .verb-overlay.show { display: block; }
+    .verb-panel { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; padding: 25px; width: 90%; max-width: 500px; z-index: 201; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .verb-panel.show { display: block; }
+    .verb-panel-header { font-size: 1.5rem; font-weight: bold; color: #98E4C9; text-align: center; margin-bottom: 20px; }
+    .verb-subtopics-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; }
+    .verb-subtopic-card { background: linear-gradient(145deg, #f8f8f8, #fff); border-radius: 14px; padding: 18px 12px; text-decoration: none; display: flex; flex-direction: column; align-items: center; text-align: center; box-shadow: 0 4px 15px rgba(0,0,0,0.1); transition: all 0.3s; }
+    .verb-subtopic-card:hover { transform: translateY(-3px); box-shadow: 0 8px 25px rgba(0,0,0,0.15); }
+    .verb-subtopic-icon { font-size: 1.5rem; margin-bottom: 8px; }
+    .verb-subtopic-name { font-size: 0.9rem; font-weight: 600; color: #333; display: flex; align-items: center; gap: 5px; }
+    .verb-subtopic-name .hint-icon { color: #2196F3; font-size: 0.85rem; cursor: pointer; }
+    .verb-subtopic-desc { font-size: 0.7rem; color: #888; margin-top: 4px; }
+    .verb-close-btn { display: block; width: 100%; margin-top: 20px; background: #FFB74D; color: white; border: none; padding: 12px 20px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+    .can-panel { display: none; position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 20px; padding: 25px; width: 90%; max-width: 500px; z-index: 201; box-shadow: 0 20px 60px rgba(0,0,0,0.3); }
+    .can-panel.show { display: block; }
+    .can-panel-header { font-size: 1.5rem; font-weight: bold; color: #FFE66D; text-align: center; margin-bottom: 20px; }
+    #havePanel .can-panel-header { color: #C9A7EB; }
+    #articlePanel .can-panel-header { color: #FFB6C1; }
+  </style>
+</head>
+<body>
+  <div class="cloud cloud-1"></div>
+  <div class="cloud cloud-2"></div>
+  <div class="cloud cloud-3"></div>
+  <div class="cloud cloud-4"></div>
+  
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+  </div>
+
+  <div class="top-buttons">
+    <a href="index.html" class="home-btn">🏠</a>
+    <div class="points-display">⭐ <span id="points">0</span></div>
+    <a href="achievements.html" class="achievements-btn">🏆</a>
+  </div>
+
+  <div class="hills">
+    <div class="hill hill-1"></div>
+    <div class="hill hill-4"></div>
+    <div class="hill hill-3"></div>
+    <div class="hill hill-2"></div>
+  </div>
+  <div class="ground"></div>
+  <div class="grass">
+    <div class="grass-blade" style="left: 2%;"></div>
+    <div class="grass-blade" style="left: 5%; animation-delay: 0.1s;"></div>
+    <div class="grass-blade" style="left: 8%; animation-delay: 0.2s;"></div>
+    <div class="grass-blade" style="left: 11%; animation-delay: 0.3s;"></div>
+    <div class="grass-blade" style="left: 14%; animation-delay: 0.4s;"></div>
+    <div class="grass-blade" style="left: 17%; animation-delay: 0.5s;"></div>
+    <div class="grass-blade" style="left: 20%; animation-delay: 0.6s;"></div>
+    <div class="grass-blade" style="left: 23%; animation-delay: 0.7s;"></div>
+    <div class="grass-blade" style="left: 26%; animation-delay: 0.8s;"></div>
+    <div class="grass-blade" style="left: 29%; animation-delay: 0.9s;"></div>
+    <div class="grass-blade" style="left: 32%; animation-delay: 1s;"></div>
+    <div class="grass-blade" style="left: 35%; animation-delay: 1.1s;"></div>
+    <div class="grass-blade" style="left: 38%; animation-delay: 1.2s;"></div>
+    <div class="grass-blade" style="left: 41%; animation-delay: 1.3s;"></div>
+    <div class="grass-blade" style="left: 44%; animation-delay: 1.4s;"></div>
+    <div class="grass-blade" style="left: 47%; animation-delay: 1.5s;"></div>
+    <div class="grass-blade" style="left: 50%; animation-delay: 1.6s;"></div>
+    <div class="grass-blade" style="left: 53%; animation-delay: 1.7s;"></div>
+    <div class="grass-blade" style="left: 56%; animation-delay: 1.8s;"></div>
+    <div class="grass-blade" style="left: 59%; animation-delay: 1.9s;"></div>
+    <div class="grass-blade" style="left: 62%; animation-delay: 2s;"></div>
+    <div class="grass-blade" style="left: 65%; animation-delay: 2.1s;"></div>
+    <div class="grass-blade" style="left: 68%; animation-delay: 2.2s;"></div>
+    <div class="grass-blade" style="left: 71%; animation-delay: 2.3s;"></div>
+    <div class="grass-blade" style="left: 74%; animation-delay: 2.4s;"></div>
+    <div class="grass-blade" style="left: 77%; animation-delay: 2.5s;"></div>
+    <div class="grass-blade" style="left: 80%; animation-delay: 2.6s;"></div>
+    <div class="grass-blade" style="left: 83%; animation-delay: 2.7s;"></div>
+    <div class="grass-blade" style="left: 86%; animation-delay: 2.8s;"></div>
+    <div class="grass-blade" style="left: 89%; animation-delay: 2.9s;"></div>
+    <div class="grass-blade" style="left: 92%; animation-delay: 3s;"></div>
+    <div class="grass-blade" style="left: 95%; animation-delay: 3.1s;"></div>
+    <div class="grass-blade" style="left: 98%; animation-delay: 3.2s;"></div>
+  </div>
+
+  <div class="topics-container">
+    <div class="topics-grid" id="topicsGrid"></div>
+  </div>
+
+  <div class="can-panel" id="articlePanel">
+    <div class="can-panel-header" style="color:#FFB6C1;">📝 Артикли</div>
+    <div class="verb-subtopics-grid">
+      <a href="lesson1_1.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">📖</span>
+        <span class="verb-subtopic-name">A / An <span title="неопределённый артикль">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson1_2.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">📰</span>
+        <span class="verb-subtopic-name">The <span title="определённый артикль">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+    </div>
+    <button class="verb-close-btn" onclick="closeArticleSubtopics()">← Назад</button>
+  </div>
+
+  <div class="verb-overlay" id="verbOverlay" onclick="closeAllPanels()"></div>
+  <div class="verb-panel" id="verbPanel">
+    <div class="verb-panel-header">💫 Глагол to be</div>
+    <div class="verb-subtopics-grid">
+      <a href="lesson4_1.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">📖</span>
+        <span class="verb-subtopic-name">Формы <span title="I → am, He/She/It → is">?</span></span>
+        <span class="verb-subtopic-desc">am, is, are + правила + задания</span>
+      </a>
+      <a href="lesson4_2.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❌</span>
+        <span class="verb-subtopic-name">Отрицание <span title="am not, is not, are not">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson4_3.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❓</span>
+        <span class="verb-subtopic-name">Общие вопросы <span title="Am I?, Is he?, Are we?">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson4_4.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">🔍</span>
+        <span class="verb-subtopic-name">Специальные вопросы <span title="What is?, Where is?, Who is?">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+    </div>
+    <button class="verb-close-btn" onclick="closeVerbSubtopics()">← Назад</button>
+  </div>
+
+  <div class="can-panel" id="canPanel">
+    <div class="can-panel-header">💪 Глагол can</div>
+    <div class="verb-subtopics-grid">
+      <a href="lesson5_1.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">📖</span>
+        <span class="verb-subtopic-name">Формы <span title="I/You/We/They → can, He/She/It → can">?</span></span>
+        <span class="verb-subtopic-desc">can + правила + задания</span>
+      </a>
+      <a href="lesson5_2.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❌</span>
+        <span class="verb-subtopic-name">Отрицание <span title="cannot (can't)">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson5_3.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❓</span>
+        <span class="verb-subtopic-name">Вопросы <span title="Can I?, Can he?, Can we?">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson5_4.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">🔍</span>
+        <span class="verb-subtopic-name">Special Quest. <span title="What can?, Where can?, Who can?">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+    </div>
+    <button class="verb-close-btn" onclick="closeCanSubtopics()">← Назад</button>
+  </div>
+
+  <div class="can-panel" id="havePanel">
+    <div class="can-panel-header">🎁 Have got</div>
+    <div class="verb-subtopics-grid">
+      <a href="lesson6_1.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">📖</span>
+        <span class="verb-subtopic-name">Формы <span title="I/You/We/They → have got, He/She/It → has got">?</span></span>
+        <span class="verb-subtopic-desc">have got / has got + правила</span>
+      </a>
+      <a href="lesson6_2.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❌</span>
+        <span class="verb-subtopic-name">Отрицание <span title="haven't got, hasn't got">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+      <a href="lesson6_3.html" class="verb-subtopic-card">
+        <span class="verb-subtopic-icon">❓</span>
+        <span class="verb-subtopic-name">Вопросы <span title="Have I got?, Has he got?">?</span></span>
+        <span class="verb-subtopic-desc">правила + задания</span>
+      </a>
+    </div>
+    <button class="verb-close-btn" onclick="closeHaveSubtopics()">← Назад</button>
+  </div>
+
+  <script src="game.js"></script>
+  <script>
+    const topics = [
+      { id: 1, name: 'Articles', nameRu: 'Артикли', icon: '📝', color: '#FFB6C1' },
+      { id: 2, name: 'Pronouns', nameRu: 'Местоимения', icon: '👤', color: '#87CEEB' },
+      { id: 3, name: 'Plural of nouns', nameRu: 'Множественное число', icon: '📚', color: '#FFB74D' },
+      { id: 4, name: 'Verb to be', nameRu: 'Глагол to be', icon: '💫', color: '#98E4C9' },
+      { id: 5, name: 'Verb can', nameRu: 'Глагол can', icon: '💪', color: '#FFE66D' },
+      { id: 6, name: 'Have got', nameRu: 'Have got', icon: '🎁', color: '#C9A7EB' }
+    ];
+
+    function renderTopics() {
+      const grid = document.getElementById('topicsGrid');
+      let savedProgress = { sections: 0 };
+      let savedProgress2 = { sections: 0 };
+      try {
+        const saved = localStorage.getItem('grammarland_progress');
+        if(saved) savedProgress = JSON.parse(saved);
+        const saved2 = localStorage.getItem('grammarland_progress2');
+        if(saved2) savedProgress2 = JSON.parse(saved2);
+      } catch(e) {}
+      
+      grid.innerHTML = topics.map(topic => {
+        const barColor = topic.color;
+        let percent = 0;
+        let progressData;
+        if(topic.id === 1) {
+          progressData = savedProgress;
+          percent = Math.round((progressData.sections / 3) * 100);
+        } else if(topic.id === 2) {
+          progressData = savedProgress2;
+          percent = Math.round((progressData.sections / 3) * 100);
+        } else if(topic.id === 3) {
+          let savedProgress3 = { sections: 0 };
+          try {
+            const saved3 = localStorage.getItem('grammarland_progress3');
+            if(saved3) savedProgress3 = JSON.parse(saved3);
+          } catch(e) {}
+          percent = Math.round((savedProgress3.sections / 3) * 100);
+        }
+        
+        return '<div class="topic-card" onclick="' + (topic.id === 1 ? 'showArticleSubtopics()' : topic.id === 4 ? 'showVerbSubtopics()' : topic.id === 5 ? 'showCanSubtopics()' : topic.id === 6 ? 'showHaveSubtopics()' : "window.location.href='lesson" + topic.id + "_1.html'") + '" style="border-top:5px solid ' + barColor + '">' +
+          '<div class="topic-number" style="background:' + barColor + '">' + topic.id + '</div>' +
+          '<div class="topic-icon">' + topic.icon + '</div>' +
+          '<div class="topic-name">' + topic.name + '</div>' +
+          '<div class="topic-name-ru">' + topic.nameRu + '</div>' +
+          (percent > 0 ? '<div class="topic-progress"><div class="topic-progress-bar" style="width:' + percent + '%;background:' + barColor + '"></div></div><div style="text-align:center;font-size:0.9rem;color:#666;">' + percent + '%</div>' : '') +
+        '</div>';
+      }).join('');
+    }
+
+    function updatePointsDisplay() {
+      let totalPoints = 0;
+      try {
+        const pts = localStorage.getItem('grammarland_points');
+        if(pts) totalPoints = parseInt(pts);
+      } catch(e) {}
+      document.getElementById('points').innerText = totalPoints;
+    }
+
+    document.addEventListener('DOMContentLoaded', () => {
+      renderTopics();
+      updatePointsDisplay();
+    });
+
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        renderTopics();
+        updatePointsDisplay();
+      }
+    });
+
+    function showVerbSubtopics() {
+      document.getElementById('verbOverlay').classList.add('show');
+      document.getElementById('verbPanel').classList.add('show');
+    }
+
+    function closeVerbSubtopics() {
+      document.getElementById('verbOverlay').classList.remove('show');
+      document.getElementById('verbPanel').classList.remove('show');
+    }
+
+    function showCanSubtopics() {
+      document.getElementById('verbOverlay').classList.add('show');
+      document.getElementById('canPanel').classList.add('show');
+    }
+
+    function closeCanSubtopics() {
+      document.getElementById('verbOverlay').classList.remove('show');
+      document.getElementById('canPanel').classList.remove('show');
+    }
+
+    function closeAllSubtopics() {
+      closeVerbSubtopics();
+      closeCanSubtopics();
+      closeHaveSubtopics();
+    }
+
+    function showHaveSubtopics() {
+      document.getElementById('verbOverlay').classList.add('show');
+      document.getElementById('havePanel').classList.add('show');
+    }
+
+    function closeHaveSubtopics() {
+      document.getElementById('verbOverlay').classList.remove('show');
+      document.getElementById('havePanel').classList.remove('show');
+    }
+
+    function showArticleSubtopics() {
+      document.getElementById('verbOverlay').classList.add('show');
+      document.getElementById('articlePanel').classList.add('show');
+    }
+
+    function closeArticleSubtopics() {
+      document.getElementById('verbOverlay').classList.remove('show');
+      document.getElementById('articlePanel').classList.remove('show');
+    }
+
+    function closeAllSubtopics() {
+      closeVerbSubtopics();
+      closeCanSubtopics();
+      closeHaveSubtopics();
+    }
+
+    function closeAllPanels() {
+      document.getElementById('articlePanel').classList.remove('show');
+      closeVerbSubtopics();
+      closeCanSubtopics();
+      closeHaveSubtopics();
+    }
+  </script>
+</body>
+</html>

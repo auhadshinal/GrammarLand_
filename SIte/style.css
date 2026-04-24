@@ -1,0 +1,83 @@
+/* Minimal base styles */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: 'Century Gothic', sans-serif; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); margin: 0; min-height: 100vh; }
+
+/* Grammar page */
+.grammar-page { padding: 80px 20px 20px; max-width: 1000px; margin: 0 auto; }
+.grammar-title { text-align: center; font-size: 2rem; color: #FF69B4; margin-bottom: 30px; }
+.topics-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.topic-card { background: white; border-radius: 20px; padding: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); cursor: pointer; transition: all 0.3s; }
+.topic-card:hover { transform: translateY(-8px); }
+.topic-card.locked { opacity: 0.5; }
+.topic-number { background: linear-gradient(135deg, #FFB6C1, #DDA0DD); color: white; width: 35px; height: 35px; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-weight: bold; margin-bottom: 10px; }
+.topic-icon { font-size: 45px; margin-bottom: 10px; }
+.topic-name { font-size: 1.1rem; font-weight: bold; color: #4A4A4A; }
+.topic-name-ru { font-size: 0.9rem; color: #888; }
+.topic-progress { height: 8px; background: #eee; border-radius: 4px; margin: 12px 0; }
+.topic-progress-bar { height: 100%; background: linear-gradient(90deg, #98E4C9, #FF69B4); border-radius: 4px; }
+
+/* Slide panel */
+.subtopics-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); display: none; z-index: 200; }
+.subtopics-overlay.show { display: block; }
+.subtopics-panel { position: fixed; top: 0; left: -280px; width: 260px; height: 100%; background: white; box-shadow: 5px 0 20px rgba(0,0,0,0.2); transition: left 0.3s; z-index: 201; padding: 20px; overflow-y: auto; }
+.subtopics-panel.show { left: 0; }
+.panel-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; padding-bottom: 15px; border-bottom: 2px solid #eee; }
+.panel-title { font-size: 1.3rem; color: #FF69B4; font-weight: bold; }
+.close-btn { width: 35px; height: 35px; background: #FF69B4; color: white; border: none; border-radius: 50%; font-size: 1.2rem; cursor: pointer; }
+.subtopic-item { padding: 15px; margin: 8px 0; background: linear-gradient(135deg, #FFF5F5, #F5F5FF); border-radius: 15px; cursor: pointer; transition: all 0.3s; }
+.subtopic-item:hover { background: linear-gradient(135deg, #FFB6C1, #DDA0DD); color: white; }
+.subtopic-item.completed { background: #98E4C9; }
+
+/* Header for inner pages */
+.header-simple { background: linear-gradient(135deg, #FFB6C1, #DDA0DD, #87CEEB); padding: 15px; display: flex; justify-content: space-between; align-items: center; }
+    .header-title, .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+.header-btn { background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+/* Collection */
+.collection-page { padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; text-align: center; }
+.collection-title { font-size: 2rem; color: #FF69B4; margin-bottom: 30px; }
+.collection-stats { display: flex; justify-content: center; gap: 30px; margin-bottom: 30px; }
+.collection-stat { background: white; padding: 20px 40px; border-radius: 20px; box-shadow: 0 5px 20px rgba(0,0,0,0.1); }
+.collection-stat-value { font-size: 2rem; font-weight: bold; color: #FF69B4; }
+.stickers-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 15px; }
+.sticker-item { background: white; border-radius: 15px; padding: 15px; text-align: center; }
+.sticker-item.locked { opacity: 0.3; }
+.sticker-emoji { font-size: 40px; }
+
+/* Achievements */
+.achievements-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+.achievement-card { background: white; border-radius: 20px; padding: 25px; text-align: center; }
+.achievement-card.locked { opacity: 0.5; }
+.achievement-icon { font-size: 50px; }
+.download-btn { background: linear-gradient(135deg, #FF69B4, #FF1493); border: none; padding: 15px 40px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; color: white; cursor: pointer; margin-top: 30px; }
+
+/* Lesson */
+.lesson-page { padding: 80px 20px 20px; max-width: 600px; margin: 0 auto; }
+.lesson-card { background: white; border-radius: 25px; padding: 30px; box-shadow: 0 5px 25px rgba(0,0,0,0.1); text-align: center; }
+.screen-title { font-size: 1.8rem; color: #FF69B4; margin-bottom: 20px; }
+.option-btn { display: block; width: 100%; padding: 15px; margin: 10px 0; font-size: 1.2rem; border: 3px solid #eee; border-radius: 15px; background: white; cursor: pointer; transition: all 0.3s; }
+.option-btn:hover { border-color: #FF69B4; }
+.option-btn.correct { border-color: #4CAF50; background: #E8F5E9; }
+.option-btn.wrong { border-color: #F44336; background: #FFEBEE; }
+.check-btn, .next-btn { background: linear-gradient(135deg, #FF69B4, #FF1493); border: none; padding: 15px 40px; border-radius: 30px; font-size: 1.1rem; font-weight: bold; color: white; cursor: pointer; margin-top: 20px; }
+.feedback { margin-top: 15px; padding: 15px; border-radius: 15px; text-align: center; font-weight: bold; display: none; }
+.feedback.show { display: block; }
+.feedback.correct { background: #E8F5E9; color: #2E7D32; }
+.feedback.wrong { background: #FFEBEE; color: #C62828; }
+.example-box { background: linear-gradient(135deg, #fff5f9, #f5f0ff); padding: 20px; border-radius: 15px; margin: 15px 0; }
+.example-line { padding: 10px; background: white; border-radius: 8px; margin: 8px 0; }
+.listen-btn { background: #C9A7EB; border: none; padding: 15px 30px; border-radius: 25px; font-size: 1rem; font-weight: bold; color: white; cursor: pointer; margin: 10px 0; }
+.game-word { background: linear-gradient(135deg, #87CEEB, #FF69B4); border: none; padding: 20px 30px; border-radius: 15px; font-size: 1.2rem; font-weight: bold; color: white; cursor: pointer; margin: 10px; }
+.completion-card { background: linear-gradient(135deg, #FFB6C1, #DDA0DD); border-radius: 30px; padding: 40px; text-align: center; color: white; }
+.completion-sticker { font-size: 80px; animation: bounce 1s infinite; }
+@keyframes bounce { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-20px); } }
+.result-box { background: white; border-radius: 20px; padding: 30px; text-align: center; }
+.result-title { font-size: 1.8rem; font-weight: bold; }
+.result-title.excellent { color: #4CAF50; }
+.result-title.good { color: #FF9800; }
+.result-title.repeat { color: #F44336; }
+
+@media (max-width: 600px) {
+  .topics-grid { grid-template-columns: 1fr 1fr; }
+  .achievements-grid { grid-template-columns: 1fr; }
+}

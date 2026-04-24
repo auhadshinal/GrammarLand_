@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Have got: Вопросы - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Century Gothic', sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); position: relative; }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+    .points-counter { position: fixed; top: 80px; left: 20px; background: white; padding: 8px 15px; border-radius: 15px; font-weight: bold; color: #FFB74D; z-index: 100; }
+    .main-content { position: relative; z-index: 5; padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .lesson-card { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; }
+    .screen-title { text-align: center; color: #C9A7EB; font-size: 1.8rem; margin-bottom: 15px; }
+    .rule-box { background: #F3E5F5; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .example-item { margin: 8px 0; font-size: 1.1rem; }
+    .next-btn { display: block; margin: 15px auto 0; padding: 12px 30px; font-size: 1.1rem; background: linear-gradient(135deg, #C9A7EB, #BA68C8); color: white; border: none; border-radius: 25px; cursor: pointer; }
+    .task-box { background: #F3E5F5; border-radius: 15px; padding: 15px; margin: 15px 0; }
+    .task-item { margin: 10px 0; font-size: 1rem; }
+    .task-item select, .task-item input { padding: 5px 10px; font-size: 1rem; border: 2px solid #9C27B0; border-radius: 8px; }
+    .task-item input.short { width: 60px; }
+    .feedback { text-align: center; padding: 10px; margin: 10px 0; border-radius: 10px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.correct { background: #F3E5F5; color: #9C27B0; }
+    .feedback.wrong { background: #FFEBEE; color: #F44336; }
+    .completion-card { text-align: center; padding: 30px; }
+    .completion-sticker { font-size: 60px; }
+    .help-box { background: #E3F2FD; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; line-height: 1.8; }
+    .feedback .try-again { background: #FF9800; color: white; border: none; padding: 8px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; font-weight: bold; display: block; margin-left: auto; margin-right: auto; }
+    .yes-no-item { margin: 12px 0; font-size: 1rem; background: #F3E5F5; padding: 10px; border-radius: 10px; }
+  </style>
+</head>
+<body>
+<div style="font-weight:bold;padding:5px 10px;border-bottom:1px solid #eee;margin-bottom:5px;">📚 Темы:</div>
+<a href="lesson1_1.html">📝 A/An</a>
+<a href="lesson1_2.html">📝 The</a>
+<a href="lesson2_1.html">👤 Pronouns</a>
+<a href="lesson3_1.html">📚 Plural</a>
+<a href="lesson4_1.html">💫 Verb to be</a>
+<a href="lesson5_1.html">💪 Verb can</a>
+<a href="lesson6_1.html">🎁 Have got</a>
+</div>
+</div>
+</div>
+
+  <div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="window.location.href='grammar.html'">←</button>
+  </div>
+  <div class="points-counter">⭐ <span id="pts">0</span></div>
+
+  <div class="main-content">
+    <div class="lesson-card" id="s1">
+      <h2 class="screen-title">🎁 Have got: Вопросы</h2>
+      <p style="text-align:center;">Вопросы с глаголом "have got"!</p>
+      <button class="next-btn" onclick="show(2)">📖 Правила</button>
+      <button class="next-btn" onclick="show(3)" style="background:#4CAF50;">✏️ Задания</button>
+    </div>
+
+    <div class="lesson-card" id="s2" style="display:none;">
+      <h2 class="screen-title">📖 Вопросы с have got</h2>
+      <div class="rule-box">
+        <p>Чтобы задать вопрос с <b>have got</b>, нужно поставить <b>have/has</b> перед подлежащим.</p>
+        <p style="margin-top:15px;"><b>Формула:</b> Have/Has + подлежащее + got?</p>
+      </div>
+      <div class="rule-box">
+        <div class="example-item">❓ <b>Have</b> I got a cat? — У меня есть кот? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Has</b> he got a dog? — У него есть собака? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Has</b> she got blue eyes? — У неё есть голубые глаза? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Have</b> we got a house? — У нас есть дом? (Да/Нет)</div>
+        <div class="example-item">❓ <b>Have</b> they got a car? — У них есть машина? (Да/Нет)</div>
+      </div>
+      <button class="next-btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <div class="lesson-card" id="s3" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 1</h2>
+      <div class="help-box">
+        <i>Пример: I have got a cat. → Have I got a cat?</i>
+      </div>
+      <div class="task-box">
+        <div class="task-item">I have got a cat. → <input type="text" id="t1" class="short"> I <input type="text" id="t1b" class="short"> a cat?</div>
+        <div class="task-item">He has got a dog. → <input type="text" id="t2" class="short"> he <input type="text" id="t2b" class="short"> a dog?</div>
+        <div class="task-item">She has got blue eyes. → <input type="text" id="t3" class="short"> she <input type="text" id="t3b" class="short"> blue eyes?</div>
+        <div class="task-item">We have got a house. → <input type="text" id="t4" class="short"> we <input type="text" id="t4b" class="short"> a house?</div>
+      </div>
+      <button class="next-btn" onclick="check()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb"></div>
+      <button class="next-btn" id="btn" style="display:none;" onclick="show(4)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s4" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 2</h2>
+      <div class="help-box">
+        <i>Пример: I have got a cat. → Have I got a cat?</i><br><br>
+        <b>Напиши весь вопрос!</b>
+      </div>
+      <div class="task-box">
+        <div class="task-item">I have got a cat. → <input type="text" id="t5" placeholder="Напиши вопрос..." style="width:80%"></div>
+        <div class="task-item">He has got a dog. → <input type="text" id="t6" placeholder="Напиши вопрос..." style="width:80%"></div>
+        <div class="task-item">She has got blue eyes. → <input type="text" id="t7" placeholder="Напиши вопрос..." style="width:80%"></div>
+        <div class="task-item">We have got a house. → <input type="text" id="t8" placeholder="Напиши вопрос..." style="width:80%"></div>
+      </div>
+      <button class="next-btn" onclick="check2()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb2"></div>
+      <button class="next-btn" id="btn2" style="display:none;" onclick="show(5)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s5" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 3</h2>
+      <div class="help-box">
+        <i>Ответь полным предложением.</i>
+      </div>
+      <div class="task-box">
+        <div class="yes-no-item">I have got a cat. <b>Have</b> I got a cat? → <select id="t10"><option value="?">?</option><option value="Yes, I have got">Yes, I have got</option><option value="No, I haven't got">No, I haven't got</option></select></div>
+        <div class="yes-no-item">He hasn't got a dog. <b>Has</b> he got a dog? → <select id="t11"><option value="?">?</option><option value="Yes, he has got">Yes, he has got</option><option value="No, he hasn't got">No, he hasn't got</option></select></div>
+        <div class="yes-no-item">She has got blue eyes. <b>Has</b> she got blue eyes? → <select id="t12"><option value="?">?</option><option value="Yes, she has got">Yes, she has got</option><option value="No, she hasn't got">No, she hasn't got</option></select></div>
+        <div class="yes-no-item">They haven't got a car. <b>Have</b> they got a car? → <select id="t13"><option value="?">?</option><option value="Yes, they have got">Yes, they have got</option><option value="No, they haven't got">No, they haven't got</option></select></div>
+      </div>
+      <button class="next-btn" onclick="check3()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb3"></div>
+      <button class="next-btn" id="btn3" style="display:none;" onclick="show(6)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s6" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Вопросы HAVE GOT"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPts">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">0</span></p>
+        <p style="margin:20px 0;color:#4CAF50;font-weight:bold;font-size:1.3rem;">🎯 Все темы HAVE GOT пройдены!</p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="localStorage.setItem('topic6_completed','true');window.location.href='grammar.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">К ТЕМАМ</button>
+        </div>
+        <button class="next-btn" onclick="reset()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;">Повторить 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pts = 0;
+    function show(n) { document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none'); document.getElementById('s'+n).style.display = 'block'; }
+    function check() {
+      const correct = {
+        1: ['Have', 'got'],
+        2: ['Has', 'got'],
+        3: ['Has', 'got'],
+        4: ['Have', 'got']
+      };
+      let ok = 0;
+      for(let i=1; i<=4; i++) {
+        let s1 = document.getElementById('t' + i);
+        let s2 = document.getElementById('t' + i + 'b');
+        let v1 = s1.value.trim();
+        let v2 = s2.value.trim();
+        if(v1.toLowerCase() === correct[i][0].toLowerCase() && v2.toLowerCase() === correct[i][1].toLowerCase()) {
+          ok++;
+          s1.style.background = '#E1BEE7';
+          s2.style.background = '#E1BEE7';
+        } else if(v1 !== '' || v2 !== '') {
+          s1.style.background = '#FFCDD2';
+          s2.style.background = '#FFCDD2';
+        }
+      }
+      if(ok >= 3) {
+        pts += 20;
+        document.getElementById('pts').innerText = pts;
+        document.getElementById('fb').className = 'feedback show correct';
+        document.getElementById('fb').innerHTML = '✅ Правильно: ' + ok + '/4! +20 баллов';
+        document.getElementById('btn').style.display = 'block';
+      } else {
+        document.getElementById('fb').className = 'feedback show wrong';
+        document.getElementById('fb').innerHTML = '❌ Правильно: ' + ok + '/4. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';
+      }
+    }
+    function check2() {
+      const correct = [
+        'have i got a cat',
+        'has he got a dog',
+        'has she got blue eyes',
+        'have we got a house'
+      ];
+      let ok = 0;
+      for(let i=5; i<=8; i++) {
+        let s = document.getElementById('t' + i);
+        let v = s.value.trim().toLowerCase().replace(/[.?]/g, '');
+        if(correct[i-5] === v) {
+          ok++;
+          s.style.background = '#E1BEE7';
+        } else if(v !== '') {
+          s.style.background = '#FFCDD2';
+        }
+      }
+      if(ok >= 3) {
+        pts += 20;
+        document.getElementById('pts').innerText = pts;
+        document.getElementById('fb2').className = 'feedback show correct';
+        document.getElementById('fb2').innerHTML = '✅ Правильно: ' + ok + '/4! +20 баллов';
+        document.getElementById('btn2').style.display = 'block';
+      } else {
+        document.getElementById('fb2').className = 'feedback show wrong';
+        document.getElementById('fb2').innerHTML = '❌ Попробуй ещё! Должно быть: Have I got a cat?, Has he got a dog? и т.д.';
+      }
+    }
+    function check3() {
+      const answers = ['Yes, I have got', "No, he hasn't got", 'Yes, she has got', "No, they haven't got"]; let ok = 0;
+      for(let i=10; i<=13; i++) {
+        let s = document.getElementById('t'+i);
+        if(s.value === answers[i-10]) {
+          ok++;
+          s.style.background = '#E1BEE7';
+        } else if(s.value !== '?') {
+          s.style.background = '#FFCDD2';
+        }
+      }
+      if(ok>=3){pts+=20;document.getElementById('pts').innerText=pts;document.getElementById('fb3').className='feedback show correct';document.getElementById('fb3').innerHTML='✅ Правильно: '+ok+'/4! +20 баллов';document.getElementById('finalPts').innerHTML='Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">'+pts+'</span>';document.getElementById('btn3').style.display='block';}
+      else{document.getElementById('fb3').className='feedback show wrong';document.getElementById('fb3').innerHTML='❌ Правильно: '+ok+'/4. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function reset(){show(1);document.querySelectorAll('select,input').forEach(e=>{e.value=e.tagName==='SELECT'?'?':'';e.style.background='';});['fb','fb2','fb3'].forEach(id=>document.getElementById(id).className='feedback');['btn','btn2','btn3'].forEach(id=>document.getElementById(id).style.display='none');pts=0;document.getElementById('pts').innerText='0';}
+    show(1);
+  </script>
+</body>
+</html>

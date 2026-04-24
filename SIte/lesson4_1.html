@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Verb to be: Формы - GrammarLand</title>
+  <link rel="stylesheet" href="style.css">
+  <style>
+    body { font-family: 'Century Gothic', sans-serif; margin: 0; min-height: 100vh; background: linear-gradient(180deg, #87CEEB 0%, #B4E4F7 40%, #7CB342 85%, #558B2F 100%); position: relative; }
+    .top-bar { position: relative; z-index: 10; background: white; padding: 15px; text-align: center; box-shadow: 0 4px 20px rgba(0,0,0,0.1); }
+    .logo-main { font-family: 'Century Gothic', sans-serif; font-size: 2.2rem; font-weight: bold; background: linear-gradient(90deg, #FF69B4, #FF9800, #4CAF50, #2196F3, #9C27B0); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .home-btn { position: absolute; right: 15px; top: 50%; transform: translateY(-50%); background: #FFB74D; color: white; border: none; padding: 10px 18px; border-radius: 12px; cursor: pointer; font-size: 1rem; font-weight: bold; display: flex; align-items: center; }
+    .points-counter { position: fixed; top: 80px; left: 20px; background: white; padding: 8px 15px; border-radius: 15px; font-weight: bold; color: #FFB74D; z-index: 100; }
+    .main-content { position: relative; z-index: 5; padding: 80px 20px 20px; max-width: 800px; margin: 0 auto; }
+    .lesson-card { background: white; border-radius: 25px; padding: 25px; box-shadow: 0 10px 30px rgba(0,0,0,0.15); margin-bottom: 20px; }
+    .screen-title { text-align: center; color: #FFB74D; font-size: 1.8rem; margin-bottom: 15px; }
+    .rule-box { background: #E8F5E9; border-radius: 15px; padding: 20px; margin: 15px 0; }
+    .form-table { width: 100%; border-collapse: collapse; margin: 10px 0; }
+    .form-table th, .form-table td { border: 2px solid #4CAF50; padding: 10px; text-align: center; }
+    .form-table th { background: #4CAF50; color: white; }
+    .form-table td { background: #E8F5E9; }
+    .example-item { margin: 8px 0; font-size: 1.1rem; }
+    .next-btn { display: block; margin: 15px auto 0; padding: 12px 30px; font-size: 1.1rem; background: linear-gradient(135deg, #FFB74D, #FF9800); color: white; border: none; border-radius: 25px; cursor: pointer; }
+    .task-box { background: #E8F5E9; border-radius: 15px; padding: 15px; margin: 15px 0; }
+    .task-item { margin: 10px 0; font-size: 1rem; }
+    .task-item select, .task-item input { padding: 5px 10px; font-size: 1rem; border: 2px solid #4CAF50; border-radius: 8px; }
+    .feedback { text-align: center; padding: 10px; margin: 10px 0; border-radius: 10px; display: none; }
+    .feedback.show { display: block; }
+    .feedback.correct { background: #E8F5E9; color: #4CAF50; }
+    .feedback.wrong { background: #FFEBEE; color: #F44336; }
+    .completion-card { text-align: center; padding: 30px; }
+    .completion-sticker { font-size: 60px; }
+    .help-btn { background: #2196F3; color: white; border: none; padding: 8px 15px; border-radius: 10px; font-size: 0.9rem; cursor: pointer; margin-bottom: 10px; }
+    .help-box { background: #E3F2FD; border-radius: 12px; padding: 15px; margin-bottom: 15px; text-align: center; line-height: 1.8; }
+    .help-box button { background: #4CAF50; color: white; border: none; padding: 8px 20px; border-radius: 8px; cursor: pointer; margin-top: 10px; }
+    .feedback .try-again { background: #FF9800; color: white; border: none; padding: 8px 20px; border-radius: 10px; cursor: pointer; margin-top: 10px; font-weight: bold; display: block; margin-left: auto; margin-right: auto; }
+  </style>
+</head>
+<body>
+<div class="top-bar">
+    <h1 class="logo-main">GrammarLand</h1>
+    <button class="home-btn" onclick="window.location.href='grammar.html'">←</button>
+  </div>
+  <div class="points-counter">⭐ <span id="pts">0</span></div>
+
+  <div class="main-content">
+    <div class="lesson-card" id="s1">
+      <h2 class="screen-title">💫 Verb to be: Формы</h2>
+      <p style="text-align:center;">Глагол "to be" (быть)!</p>
+      <button class="next-btn" onclick="show(2)">📖 Правила</button>
+      <button class="next-btn" onclick="show(3)" style="background:#4CAF50;">✏️ Задания</button>
+    </div>
+
+    <div class="lesson-card" id="s2" style="display:none;">
+      <h2 class="screen-title">📖 Формы глагола to be</h2>
+      <div class="rule-box">
+        <table class="form-table">
+          <tr><th>Местоимение</th><th>Форма</th></tr>
+          <tr><td>I</td><td>am</td></tr>
+          <tr><td>He / She / It</td><td>is</td></tr>
+          <tr><td>We / You / They</td><td>are</td></tr>
+        </table>
+      </div>
+      <div class="rule-box">
+        <div class="example-item">👤 I am happy. — Я счастлив.</div>
+        <div class="example-item">👨 He is a doctor. — Он врач.</div>
+        <div class="example-item">👩 She is at school. — Она в школе.</div>
+        <div class="example-item">🐱 It is a cat. — Это кот.</div>
+        <div class="example-item">👥 They are friends. — Они друзья.</div>
+      </div>
+      <button class="next-btn" onclick="show(3)">К ЗАДАНИЯМ →</button>
+    </div>
+
+    <div class="lesson-card" id="s3" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 1</h2>
+      <div class="task-box">
+        <div class="task-item">👤 I ___ happy. <select id="t1"><option value="?">?</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select></div>
+        <div class="task-item">👨 He ___ a teacher. <select id="t2"><option value="?">?</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select></div>
+        <div class="task-item">👩 She ___ my sister. <select id="t3"><option value="?">?</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select></div>
+        <div class="task-item">🐱 It ___ a cat. <select id="t4"><option value="?">?</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select></div>
+        <div class="task-item">👥 They ___ friends. <select id="t5"><option value="?">?</option><option value="am">am</option><option value="is">is</option><option value="are">are</option></select></div>
+      </div>
+      <button class="next-btn" onclick="check()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb"></div>
+      <button class="next-btn" id="btn" style="display:none;" onclick="show(4)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s4" style="display:none;">
+      <h2 class="screen-title">✏️ Задание 2</h2>
+      <div class="help-box">
+        <i>Пример: I am happy. → I am happy.</i>
+      </div>
+      <div class="task-box">
+        <div class="task-item">👤 I <input type="text" id="t6"> happy.</div>
+        <div class="task-item">👨 He <input type="text" id="t7"> a doctor.</div>
+        <div class="task-item">👩 She <input type="text" id="t8"> at school.</div>
+        <div class="task-item">🐱 It <input type="text" id="t9"> a cat.</div>
+      </div>
+      <button class="next-btn" onclick="check2()">ПРОВЕРИТЬ</button>
+      <div class="feedback" id="fb2"></div>
+      <button class="next-btn" id="btn2" style="display:none;" onclick="show(5)">ДАЛЕЕ →</button>
+    </div>
+
+    <div class="lesson-card" id="s5" style="display:none;">
+      <div style="text-align:center;padding:40px 20px;">
+        <div style="font-size:80px;">🎉🏆🌟</div>
+        <h2 style="font-size:2.5rem;color:#FFB74D;margin:20px 0;">Поздравляем!</h2>
+        <p style="font-size:1.5rem;margin:20px 0;">Ты прошёл тему "Глагол BE"!</p>
+        <p style="font-size:1.3rem;color:#4CAF50;margin:20px 0;" id="finalPts">Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">0</span></p>
+        <div style="margin:30px 0;">
+          <button class="next-btn" onclick="window.location.href='lesson4_2.html'" style="background:#FFB74D;color:white;padding:15px 40px;font-size:1.2rem;border-radius:25px;">Следующая тема →</button>
+        </div>
+        <button class="next-btn" onclick="window.location.href='grammar.html'" style="background:#87CEEB;color:white;padding:12px 30px;border-radius:20px;">К ТЕМАМ</button>
+        <button class="next-btn" onclick="reset()" style="background:#4CAF50;color:white;padding:12px 30px;border-radius:20px;margin-top:10px;">Повторить 🔄</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let pts = 0;
+    function show(n) { document.querySelectorAll('.lesson-card').forEach(c => c.style.display = 'none'); document.getElementById('s'+n).style.display = 'block'; }
+    function check() {
+      const a = ['am','is','is','is','are']; let ok = 0;
+      for(let i=1; i<=5; i++) { let s = document.getElementById('t'+i); if(s.value===a[i-1]){ok++; s.style.background='#C8E6C9';} else if(s.value!='?') s.style.background='#FFCDD2'; }
+      if(ok>=4){pts+=20; document.getElementById('pts').innerText=pts; document.getElementById('fb').className='feedback show correct'; document.getElementById('fb').innerHTML='✅ Правильно: '+ok+'/5! +20 баллов'; document.getElementById('btn').style.display='block';}
+      else{document.getElementById('fb').className='feedback show wrong'; document.getElementById('fb').innerHTML='❌ Правильно: '+ok+'/5. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function check2() {
+      const a = ['am','is','is','is']; let ok=0;
+      for(let i=6; i<=9; i++){let s=document.getElementById('t'+i); let v=s.value.trim().toLowerCase(); if(v===a[i-6]){ok++;s.style.background='#C8E6C9';}else if(v!=='')s.style.background='#FFCDD2';}
+      if(ok>=3){pts+=20;document.getElementById('pts').innerText=pts;document.getElementById('fb2').className='feedback show correct';document.getElementById('fb2').innerHTML='✅ Правильно: '+ok+'/4! +20 баллов';document.getElementById('finalPts').innerHTML='Набрано баллов: <span style="font-size:1.5rem;font-weight:bold;">'+pts+'</span>';document.getElementById('btn2').style.display='block';}
+      else{document.getElementById('fb2').className='feedback show wrong';document.getElementById('fb2').innerHTML='❌ Правильно: '+ok+'/4. Попробуй! <button class="try-again" onclick="location.reload()">🔄 Попробовать снова</button>';}
+    }
+    function reset(){show(1);document.querySelectorAll('select,input').forEach(e=>{e.value=e.tagName==='SELECT'?'?':'';e.style.background='';});['fb','fb2'].forEach(id=>document.getElementById(id).className='feedback');['btn','btn2'].forEach(id=>document.getElementById(id).style.display='none');pts=0;document.getElementById('pts').innerText='0';}
+    function showHelp(n){const el=document.getElementById('help'+n);el.style.display=el.style.display==='none'?'block':'none';}
+    show(1);
+  </script>
+</body>
+</html>
